@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="glowGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#glowGrad)"/>
+  <path d="M16 6L18.2 12.8C18.5 13.7 19.3 14.5 20.2 14.8L27 17L20.2 19.2C19.3 19.5 18.5 20.3 18.2 21.2L16 28L13.8 21.2C13.5 20.3 12.7 19.5 11.8 19.2L5 17L11.8 14.8C12.7 14.5 13.5 13.7 13.8 12.8L16 6Z" fill="#FFFFFF"/>
+</svg>

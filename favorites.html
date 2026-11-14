@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моя майстерня (Обране) — ШІ-Майстерня</title>
+  
+  <meta name="description" content="Персональна колекція обраних ШІ-інструментів із можливістю зберігати особисті нотатки, копіювати промпти та експортувати список.">
+  <meta name="keywords" content="обрані ШІ, закладки нейромереж, збережені промпти, вебмайстерня">
+  <meta name="author" content="Команда платформи ШІ-Майстерня">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Шрифти Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Кастомні стилі -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white relative">
+
+  <div class="glow-blob glow-blob-2"></div>
+  <div class="glow-blob glow-blob-3"></div>
+
+  <!-- ШАПКА САЙТУ -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group focus:outline-none shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </div>
+        <div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent block leading-tight">
+            ШІ-Майстерня
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:block tracking-wide">
+            Каталог інструментів штучного інтелекту
+          </span>
+        </div>
+      </a>
+
+      <!-- Меню -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="index.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Головна
+        </a>
+        <a href="catalog.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Каталог ШІ
+        </a>
+        <a href="compare.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Порівняння
+        </a>
+        <a href="favorites.html" class="px-3 py-2 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 font-bold transition">
+          Обране
+        </a>
+        <a href="suggest.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Додати ШІ
+        </a>
+        <a href="about.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Про платформу
+        </a>
+      </nav>
+
+      <!-- Панель дій -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="compare.html" class="relative p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Порівняння">
+          <i data-lucide="scale" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="compare-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-indigo-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
+        </a>
+        <a href="favorites.html" class="relative p-2 sm:p-2.5 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 text-rose-500 transition" title="Обране">
+          <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5 fill-rose-500"></i>
+          <span id="fav-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-rose-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
+        </a>
+        <button type="button" class="theme-toggle-btn p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Перемкнути тему">
+          <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-sun hidden text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-moon text-indigo-600"></i>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="md:hidden p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Відкрити меню">
+          <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобільне меню -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col justify-end">
+    <div class="bg-white dark:bg-slate-900 rounded-t-3xl p-6 space-y-4 max-h-[85vh] overflow-y-auto border-t border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <span class="font-extrabold text-base text-slate-900 dark:text-white">Сторінки сервісу</span>
+        <button type="button" id="mobile-menu-close" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Закрити меню">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex flex-col space-y-2 text-base font-semibold">
+        <a href="index.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="home" class="w-5 h-5 text-indigo-600"></i> Головна сторінка
+        </a>
+        <a href="catalog.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="grid" class="w-5 h-5 text-indigo-600"></i> Каталог ШІ (24+ інструментів)
+        </a>
+        <a href="compare.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="scale" class="w-5 h-5 text-indigo-600"></i> Порівняння сервісів
+        </a>
+        <a href="favorites.html" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-3">
+          <i data-lucide="heart" class="w-5 h-5 text-rose-500"></i> Моя майстерня / Обране
+        </a>
+        <a href="suggest.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-600"></i> Додати новий ШІ
+        </a>
+        <a href="about.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="info" class="w-5 h-5 text-indigo-600"></i> Про платформу
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОСНОВНИЙ ВМІСТ -->
+  <main class="flex-grow py-8 sm:py-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Хлібні крихти -->
+      <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-6" aria-label="Хлібні крихти">
+        <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i> Головна
+        </a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+        <span class="text-indigo-600 dark:text-indigo-400 font-bold">Моя майстерня / Обране</span>
+      </nav>
+
+      <!-- Заголовок сторінки -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900/80 text-rose-600 dark:text-rose-400 rounded-full text-xs font-bold mb-2">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+            <span>Ваша персональна майстерня</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Моя майстерня (Збережені ШІ)
+          </h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
+            Ваш власний робочий простір: збережені нейромережі, особисті нотатки до кожного інструменту та швидкий доступ до промптів.
+          </p>
+        </div>
+
+        <!-- Кнопки дій: очистити, експорт -->
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button type="button" id="export-favs-btn" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold rounded-xl text-xs transition border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Експорт у JSON</span>
+          </button>
+          <button type="button" id="clear-all-favs-btn" class="px-4 py-2 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-300 font-bold rounded-xl text-xs transition border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Очистити все</span>
+          </button>
+          <a href="catalog.html" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition shadow-sm flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Додати з каталогу</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Контейнер карток обраного -->
+      <section aria-labelledby="favs-heading">
+        <h2 id="favs-heading" class="sr-only">Картки збережених ШІ-інструментів</h2>
+        <div id="favorites-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Рендериться динамічно -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ПІДВАЛ -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm mt-auto relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-white text-base block">ШІ-Майстерня</span>
+            <span class="text-xs text-slate-500">Платформа пошуку та порівняння нейромереж 2026</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-400">
+          <a href="index.html" class="hover:text-white transition">Головна</a>
+          <a href="catalog.html" class="hover:text-white transition">Каталог</a>
+          <a href="compare.html" class="hover:text-white transition">Порівняння</a>
+          <a href="favorites.html" class="hover:text-white text-indigo-400 transition">Обране</a>
+          <a href="suggest.html" class="hover:text-white transition">Додати ШІ</a>
+          <a href="about.html" class="hover:text-white transition">Про платформу</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+        <p>© 2026 ШІ-Майстерня. Варіант 2: Каталог інструментів штучного інтелекту.</p>
+        <p>Платформа створена з використанням сучасних вебстандартів HTML5/ES6+.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- СКРИПТИ -->
+  <script src="js/data.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Персональні нотатки користувача (User Notes per Tool)
+    function getUserNotes() {
+      try {
+        return JSON.parse(localStorage.getItem('ai_workshop_user_notes') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveUserNote(id, noteText) {
+      const notes = getUserNotes();
+      notes[id] = noteText;
+      localStorage.setItem('ai_workshop_user_notes', JSON.stringify(notes));
+      window.showToast('Особисту нотатку успішно збережено!', 'success');
+    }
+
+    function renderFavoritesPage() {
+      const container = document.getElementById('favorites-cards-container');
+      if (!container) return;
+
+      const esc = window.escapeHtml || (s => String(s ?? ''));
+      const allServices = window.AIWorkshopData.getAllAvailableServices();
+      const favIds = window.AIWorkshopFavorites.getFavorites();
+      const items = favIds.map(id => allServices.find(s => s.id === id)).filter(Boolean);
+      const notes = getUserNotes();
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-16 clay-card rounded-3xl p-8">
+            <div class="w-20 h-20 bg-rose-50 dark:bg-rose-950/60 text-rose-500 rounded-3xl flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="heart" class="w-10 h-10"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Ваша майстерня поки що порожня</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">
+              Перейдіть до каталогу та додайте потрібні сервіси, натиснувши на іконку серця на будь-якій картці.
+            </p>
+            <a href="catalog.html" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-sm transition shadow-md inline-flex items-center gap-2">
+              <i data-lucide="grid" class="w-4 h-4"></i> Відкрити каталог
+            </a>
+          </div>
+        `;
+      } else {
+        let html = '';
+        items.forEach(item => {
+          const currentNote = notes[item.id] || '';
+
+          html += `
+            <article class="clay-card rounded-3xl p-6 flex flex-col justify-between transition relative overflow-hidden group">
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-3">
+                    ${window.AIWorkshopData && window.AIWorkshopData.renderServiceBadge ? window.AIWorkshopData.renderServiceBadge(item, 'w-12 h-12 rounded-2xl shrink-0') : `<div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-md shrink-0" style="background-color: ${item.badgeColor || '#4F46E5'}">${esc(item.name.charAt(0))}</div>`}
+                    <div>
+                      <h3 class="font-extrabold text-slate-900 dark:text-white text-base leading-snug">
+                        ${esc(item.name)}
+                      </h3>
+                      <div class="flex items-center gap-2 mt-0.5">
+                        <span class="text-xs font-bold text-amber-500">★ ${item.rating}</span>
+                        <span class="text-xs text-slate-400">•</span>
+                        <span class="text-xs font-bold ${item.monthlyPrice === 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}">
+                          ${esc(item.priceLabel)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="button" onclick="removeFromFavs('${item.id}')" class="p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition" title="Видалити з обраного">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                  ${esc(item.description)}
+                </p>
+
+                <!-- Особиста нотатка користувача (User Note) -->
+                <div class="mb-4 p-3 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/40">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[11px] font-bold text-amber-800 dark:text-amber-400 flex items-center gap-1">
+                      <i data-lucide="sticky-note" class="w-3.5 h-3.5"></i> Мої нотатки та сценарії:
+                    </span>
+                    <button type="button" onclick="triggerSaveNote('${item.id}')" class="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">
+                      Зберегти
+                    </button>
+                  </div>
+                  <textarea id="note-input-${item.id}" rows="2" placeholder="Напишіть нотатку: для якого завдання або проєкту ви використовуєте цей ШІ..." class="w-full text-xs p-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-amber-500 resize-none">${esc(currentNote)}</textarea>
+                </div>
+              </div>
+
+              <!-- Нижня панель дій -->
+              <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                <button type="button" onclick="quickCopyPrompt('${item.id}')" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl transition flex items-center gap-1.5">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Промпт</span>
+                </button>
+
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                  <span>Перейти</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </article>
+          `;
+        });
+        container.innerHTML = html;
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function triggerSaveNote(id) {
+      const input = document.getElementById(`note-input-${id}`);
+      if (input) {
+        saveUserNote(id, input.value.trim());
+      }
+    }
+
+    function removeFromFavs(id) {
+      window.AIWorkshopFavorites.toggleFavorite(id);
+      renderFavoritesPage();
+    }
+
+    function quickCopyPrompt(id) {
+      const service = window.AIWorkshopData.getServiceById(id);
+      if (service && service.samplePrompt) {
+        navigator.clipboard.writeText(service.samplePrompt).then(() => {
+          window.showToast('Промпт скопійовано в буфер обміну!', 'success');
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFavoritesPage();
+
+      // Очищення всього обраного
+      const clearBtn = document.getElementById('clear-all-favs-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          window.AIWorkshopFavorites.clearFavorites();
+          renderFavoritesPage();
+          window.showToast('Усі збережені інструменти видалено', 'info');
+        });
+      }
+
+      // Експорт у JSON
+      const exportBtn = document.getElementById('export-favs-btn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', () => {
+          const favIds = window.AIWorkshopFavorites.getFavorites();
+          const all = window.AIWorkshopData.getAllAvailableServices();
+          const savedItems = favIds.map(id => all.find(s => s.id === id)).filter(Boolean);
+          const notes = getUserNotes();
+
+          const exportPayload = savedItems.map(item => ({
+            name: item.name,
+            tagline: item.tagline,
+            price: item.priceLabel,
+            url: item.url,
+            userNote: notes[item.id] || '',
+            samplePrompt: item.samplePrompt
+          }));
+
+          const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportPayload, null, 2));
+          const dlAnchor = document.createElement('a');
+          dlAnchor.setAttribute('href', dataStr);
+          dlAnchor.setAttribute('download', 'ai_workshop_favorites.json');
+          document.body.appendChild(dlAnchor);
+          dlAnchor.click();
+          dlAnchor.remove();
+          window.showToast('Файл ai_workshop_favorites.json успішно завантажено!', 'success');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

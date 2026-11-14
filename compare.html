@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Порівняння ШІ-інструментів — ШІ-Майстерня</title>
+  
+  <meta name="description" content="Інтерактивний центр порівняння інструментів штучного інтелекту за ціною, безкоштовним тарифом, можливостями та якістю результату.">
+  <meta name="keywords" content="порівняння ШІ, ChatGPT проти Claude, Cursor проти Copilot, вибір нейромережі">
+  <meta name="author" content="Команда платформи ШІ-Майстерня">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Шрифти Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Кастомні стилі -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white relative">
+
+  <!-- Плаваючі фонові градієнти -->
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-3"></div>
+
+  <!-- ШАПКА САЙТУ -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group focus:outline-none shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </div>
+        <div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent block leading-tight">
+            ШІ-Майстерня
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:block tracking-wide">
+            Каталог інструментів штучного інтелекту
+          </span>
+        </div>
+      </a>
+
+      <!-- Меню між сторінками -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="index.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Головна
+        </a>
+        <a href="catalog.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Каталог ШІ
+        </a>
+        <a href="compare.html" class="px-3 py-2 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 font-bold transition">
+          Порівняння
+        </a>
+        <a href="favorites.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Обране
+        </a>
+        <a href="suggest.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Додати ШІ
+        </a>
+        <a href="about.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Про платформу
+        </a>
+      </nav>
+
+      <!-- Панель дій -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="compare.html" class="relative p-2 sm:p-2.5 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 transition" title="Порівняння">
+          <i data-lucide="scale" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="compare-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-indigo-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
+        </a>
+        <a href="favorites.html" class="relative p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Обране">
+          <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="fav-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-rose-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
+        </a>
+        <button type="button" class="theme-toggle-btn p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Перемкнути тему">
+          <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-sun hidden text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-moon text-indigo-600"></i>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="md:hidden p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Відкрити меню">
+          <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобільне меню -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col justify-end">
+    <div class="bg-white dark:bg-slate-900 rounded-t-3xl p-6 space-y-4 max-h-[85vh] overflow-y-auto border-t border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <span class="font-extrabold text-base text-slate-900 dark:text-white">Сторінки сервісу</span>
+        <button type="button" id="mobile-menu-close" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Закрити меню">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex flex-col space-y-2 text-base font-semibold">
+        <a href="index.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="home" class="w-5 h-5 text-indigo-600"></i> Головна сторінка
+        </a>
+        <a href="catalog.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="grid" class="w-5 h-5 text-indigo-600"></i> Каталог ШІ (24+ інструментів)
+        </a>
+        <a href="compare.html" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-3">
+          <i data-lucide="scale" class="w-5 h-5"></i> Порівняння сервісів
+        </a>
+        <a href="favorites.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="heart" class="w-5 h-5 text-rose-500"></i> Моя майстерня / Обране
+        </a>
+        <a href="suggest.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-600"></i> Додати новий ШІ
+        </a>
+        <a href="about.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="info" class="w-5 h-5 text-indigo-600"></i> Про платформу
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОСНОВНИЙ ВМІСТ СТОРІНКИ ПОРІВНЯННЯ -->
+  <main class="flex-grow py-8 sm:py-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Хлібні крихти -->
+      <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-6" aria-label="Хлібні крихти">
+        <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i> Головна
+        </a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+        <span class="text-indigo-600 dark:text-indigo-400 font-bold">Інтерактивне порівняння</span>
+      </nav>
+
+      <!-- Заголовок сторінки -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/80 text-indigo-600 dark:text-indigo-400 rounded-full text-xs font-bold mb-2">
+            <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+            <span>Центр детального порівняння параметрів</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Порівняння ШІ-інструментів
+          </h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
+            Зіставте характеристики, тарифи, рейтинги та обмеження безкоштовних версій до 4 обраних моделей штучного інтелекту.
+          </p>
+        </div>
+
+        <!-- Кнопки швидких дій: очистити, додати сервіс -->
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button type="button" id="clear-compare-btn" class="px-4 py-2 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-300 font-bold rounded-xl text-xs transition border border-slate-200 dark:border-slate-700 flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Очистити все</span>
+          </button>
+          <a href="catalog.html" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs transition shadow-sm flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Додати з каталогу</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Швидкий підбір пар для порівняння (Preset Pairs) -->
+      <section class="clay-card rounded-2xl p-4 mb-8 flex items-center justify-between gap-4 flex-wrap" aria-labelledby="preset-pairs-heading">
+        <h2 id="preset-pairs-heading" class="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider shrink-0">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+          <span>Популярні батли ШІ:</span>
+        </h2>
+        <div class="flex items-center gap-2 flex-wrap text-xs font-semibold">
+          <button type="button" onclick="loadComparePreset(['chatgpt', 'claude'])" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950 transition border border-slate-200 dark:border-slate-700">
+            ChatGPT vs Claude
+          </button>
+          <button type="button" onclick="loadComparePreset(['cursor', 'github-copilot'])" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950 transition border border-slate-200 dark:border-slate-700">
+            Cursor vs Copilot
+          </button>
+          <button type="button" onclick="loadComparePreset(['midjourney', 'flux-1'])" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950 transition border border-slate-200 dark:border-slate-700">
+            Midjourney vs FLUX.1
+          </button>
+          <button type="button" onclick="loadComparePreset(['gamma', 'beautiful-ai'])" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950 transition border border-slate-200 dark:border-slate-700">
+            Gamma vs Beautiful.ai
+          </button>
+          <button type="button" onclick="loadComparePreset(['runway', 'kling'])" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950 transition border border-slate-200 dark:border-slate-700">
+            Runway vs Kling AI
+          </button>
+        </div>
+      </section>
+
+      <!-- Контейнер порівняльної таблиці -->
+      <section class="clay-card rounded-3xl p-6 overflow-hidden" aria-labelledby="compare-table-heading">
+        <h2 id="compare-table-heading" class="sr-only">Таблиця детального порівняння характеристик моделей</h2>
+        <div id="full-compare-container">
+          <!-- Рендериться динамічно -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ПІДВАЛ -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm mt-auto relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-white text-base block">ШІ-Майстерня</span>
+            <span class="text-xs text-slate-500">Платформа вибору нейромереж для роботи та творчості</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-400">
+          <a href="index.html" class="hover:text-white transition">Головна</a>
+          <a href="catalog.html" class="hover:text-white transition">Каталог</a>
+          <a href="compare.html" class="hover:text-white text-indigo-400 transition">Порівняння</a>
+          <a href="favorites.html" class="hover:text-white transition">Обране</a>
+          <a href="suggest.html" class="hover:text-white transition">Додати ШІ</a>
+          <a href="about.html" class="hover:text-white transition">Про платформу</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition flex items-center gap-1">
+            Спільнота GitHub <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+        <p>© 2026 ШІ-Майстерня. Незалежний каталог та навігатор у світі штучного інтелекту.</p>
+        <p>Всі права захищено. Безпечний, швидкий та зручний вибір нейромереж.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- СКРИПТИ -->
+  <script src="js/data.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Логіка окремої сторінки порівняння
+    function renderComparePage() {
+      const container = document.getElementById('full-compare-container');
+      if (!container) return;
+
+      const esc = window.escapeHtml || (s => String(s ?? ''));
+      const allServices = window.AIWorkshopData.getAllAvailableServices();
+      const compareIds = window.AIWorkshopFavorites.getCompareList();
+      const items = compareIds.map(id => allServices.find(s => s.id === id)).filter(Boolean);
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <div class="w-20 h-20 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-500 rounded-3xl flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="scale" class="w-10 h-10"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Не обрано жодного ШІ для порівняння</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">
+              Оберіть одну з популярних пар вище, або перейдіть до каталогу та додайте потрібні моделі за допомогою іконки терезів.
+            </p>
+            <a href="catalog.html" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-sm transition shadow-md inline-flex items-center gap-2">
+              <i data-lucide="grid" class="w-4 h-4"></i> Перейти до каталогу
+            </a>
+          </div>
+        `;
+      } else {
+        let html = `
+          <div class="overflow-x-auto pb-4">
+            <table class="w-full text-left border-collapse min-w-[700px]">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700">
+                  <th class="p-4 text-xs font-bold text-slate-500 uppercase tracking-wider w-44 bg-slate-50/50 dark:bg-slate-800/40 rounded-tl-2xl">
+                    Критерій
+                  </th>
+                  ${items.map(item => `
+                    <th class="p-4 text-center">
+                      ${window.AIWorkshopData.renderServiceBadge(item, 'w-12 h-12 rounded-2xl mx-auto mb-2')}
+                      <div class="font-extrabold text-slate-900 dark:text-slate-100 text-base mb-1">${esc(item.name)}</div>
+                      <div class="text-xs text-indigo-600 dark:text-indigo-400 font-bold mb-2">${esc(item.priceLabel)}</div>
+                      <button type="button" onclick="removeItemFromCompare('${item.id}')" class="text-xs text-rose-500 hover:text-rose-700 flex items-center justify-center gap-1 mx-auto transition font-semibold">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Прибрати
+                      </button>
+                    </th>
+                  `).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                <tr>
+                  <td class="p-4 font-bold text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-800/40">Рейтинг та популярність</td>
+                  ${items.map(item => `
+                    <td class="p-4 text-center">
+                      <span class="inline-flex items-center gap-1 px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-xl font-extrabold text-sm">
+                        ★ ${item.rating} / 5.0
+                      </span>
+                      <div class="text-xs text-slate-500 mt-1 font-medium">Популярність: ${item.popularity}%</div>
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <tr>
+                  <td class="p-4 font-bold text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-800/40">Щомісячна підписка</td>
+                  ${items.map(item => `
+                    <td class="p-4 text-center font-extrabold text-base ${item.monthlyPrice === 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200'}">
+                      ${item.monthlyPrice === 0 ? '$0 (100% Free)' : `$${item.monthlyPrice} / міс`}
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <tr>
+                  <td class="p-4 font-bold text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-800/40">Умови безкоштовного плану</td>
+                  ${items.map(item => `
+                    <td class="p-4 text-center">
+                      <span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold mb-1.5 ${item.hasFreeTier ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">
+                        ${item.hasFreeTier ? 'Free Tier доступний' : 'Лише платний'}
+                      </span>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${esc(item.freeTierDetails)}</p>
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <tr>
+                  <td class="p-4 font-bold text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-800/40">Типи результату</td>
+                  ${items.map(item => `
+                    <td class="p-4 text-center">
+                      <div class="flex flex-wrap gap-1.5 justify-center">
+                        ${item.resultTypes.map(rt => {
+                          const def = window.AIWorkshopData.RESULT_TYPES[rt];
+                          return `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold badge-${rt}">${def ? def.label : rt}</span>`;
+                        }).join('')}
+                      </div>
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <tr>
+                  <td class="p-4 font-bold text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-800/40">Ключові переваги (Pros)</td>
+                  ${items.map(item => `
+                    <td class="p-4 text-left">
+                      <ul class="text-xs space-y-1.5 text-slate-700 dark:text-slate-300">
+                        ${item.pros.map(p => `<li class="flex items-start gap-1.5"><span class="text-emerald-500 font-bold">✓</span> <span>${esc(p)}</span></li>`).join('')}
+                      </ul>
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <tr>
+                  <td class="p-4 font-bold text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-800/40">Застереження (Cons)</td>
+                  ${items.map(item => `
+                    <td class="p-4 text-left">
+                      <ul class="text-xs space-y-1.5 text-slate-700 dark:text-slate-300">
+                        ${item.cons.map(c => `<li class="flex items-start gap-1.5"><span class="text-amber-500 font-bold">•</span> <span>${esc(c)}</span></li>`).join('')}
+                      </ul>
+                    </td>
+                  `).join('')}
+                </tr>
+
+                <tr>
+                  <td class="p-4 font-bold text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-800/40">Офіційний сайт</td>
+                  ${items.map(item => `
+                    <td class="p-4 text-center">
+                      <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs inline-flex items-center gap-1.5 shadow-sm transition">
+                        <span>Відкрити сайт</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                      </a>
+                    </td>
+                  `).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+        container.innerHTML = html;
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function removeItemFromCompare(id) {
+      window.AIWorkshopFavorites.toggleCompare(id);
+      renderComparePage();
+    }
+
+    function loadComparePreset(pairIds) {
+      pairIds.forEach(id => {
+        if (!window.AIWorkshopFavorites.getCompareList().includes(id)) {
+          window.AIWorkshopFavorites.toggleCompare(id);
+        }
+      });
+      renderComparePage();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderComparePage();
+      const clearBtn = document.getElementById('clear-compare-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          window.AIWorkshopFavorites.clearCompare();
+          renderComparePage();
+          window.showToast('Список порівняння очищено', 'info');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

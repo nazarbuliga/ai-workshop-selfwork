@@ -1,0 +1,391 @@
+/*
+ * ===================================================================
+ * ШІ-МАЙСТЕРНЯ (AI WORKSHOP) — СУЧАСНІ КАСТОМНІ СТИЛІ ТА ДИЗАЙН-СИСТЕМА
+ * ===================================================================
+ * Натхненно найкращими практиками SimpleArduino та передового UI/UX:
+ * - Склоподібні (Glassmorphism) та глиняні (Claymorphism) тіні з inset-підсвіткою
+ * - Живі плаваючі градієнтні сфери (Floating Glow Blobs)
+ * - Кастомні мікроанімації, плавні переходи та скролбар
+ * - Повна оптимізація під Swiper.js, Typed.js та Lucide Icons
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Світла тема */
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --border-color: #E2E8F0;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --accent-primary: #4F46E5;
+  --accent-primary-hover: #4338CA;
+  --accent-glow: rgba(79, 70, 229, 0.15);
+}
+
+html.dark {
+  /* Темна тема */
+  --bg-primary: #0B0F19;
+  --bg-secondary: #111827;
+  --bg-card: #1E293B;
+  --border-color: #334155;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --accent-primary: #6366F1;
+  --accent-primary-hover: #818CF8;
+  --accent-glow: rgba(99, 102, 241, 0.25);
+}
+
+/* Базові параметри */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  max-width: 100vw;
+  position: relative;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Кастомний плавний скролбар */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+  border: 2px solid var(--bg-primary);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-color: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366F1;
+}
+
+/* Скляна шапка Glassmorphism */
+.glass-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+html.dark .glass-header {
+  background: rgba(11, 15, 25, 0.85);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.8);
+}
+
+/* Claymorphism ефект для карток (з внутрішнім підсвічуванням як у simplearduino) */
+.clay-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 
+    0 10px 20px -5px rgba(15, 23, 42, 0.05),
+    0 4px 6px -2px rgba(15, 23, 42, 0.03),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -2px 4px rgba(15, 23, 42, 0.03);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.clay-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 20px 30px -8px rgba(79, 70, 229, 0.12),
+    0 8px 12px -4px rgba(15, 23, 42, 0.05),
+    inset 0 1px 2px rgba(255, 255, 255, 1);
+  border-color: var(--accent-primary);
+}
+
+html.dark .clay-card {
+  box-shadow: 
+    0 10px 20px -5px rgba(0, 0, 0, 0.35),
+    0 4px 6px -2px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .clay-card:hover {
+  box-shadow: 
+    0 20px 32px -8px rgba(99, 102, 241, 0.3),
+    0 0 20px var(--accent-glow),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  border-color: var(--accent-primary);
+}
+
+/* Живі плаваючі градієнтні плями (Glow Blobs) */
+@keyframes blobFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.glow-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: blobFloat 9s ease-in-out infinite;
+  z-index: 0;
+}
+
+html.dark .glow-blob {
+  opacity: 0.25;
+}
+
+.glow-blob-1 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #6366F1, #8B5CF6);
+  top: -80px;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.glow-blob-2 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, #EC4899, #F43F5E);
+  top: 15%;
+  right: 5%;
+  animation-delay: -3s;
+}
+
+.glow-blob-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #06B6D4, #3B82F6);
+  bottom: 10%;
+  left: 20%;
+  animation-delay: -5s;
+}
+
+/* Анімований пульсуючий індикатор статусу */
+.live-pulse-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+}
+.live-pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background-color: #10B981;
+  opacity: 0.75;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.live-pulse-dot::after {
+  content: '';
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #059669;
+}
+
+/* Інтерактивний повзунок бюджету */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #CBD5E1;
+  outline: none;
+  transition: background 0.2s;
+}
+
+html.dark input[type=range] {
+  background: #334155;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #4F46E5;
+  cursor: pointer;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+html.dark input[type=range]::-webkit-slider-thumb {
+  background: #6366F1;
+  border-color: #0F172A;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Стилі для Swiper слайдера */
+.swiper-slide {
+  height: auto !important;
+}
+
+.swiper-pagination-bullet {
+  background: #CBD5E1 !important;
+  opacity: 0.7 !important;
+  transition: all 0.2s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #4F46E5 !important;
+  width: 24px !important;
+  border-radius: 6px !important;
+  opacity: 1 !important;
+}
+
+html.dark .swiper-pagination-bullet-active {
+  background: #6366F1 !important;
+}
+
+/* Анімація появи модального вікна */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-animate {
+  animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Тости сповіщень */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(15px) scale(0.95);
+  }
+}
+
+.toast-in {
+  animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-out {
+  animation: toastSlideOut 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Бейджі типів результатів */
+.badge-text {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+html.dark .badge-text {
+  color: #34D399;
+  background-color: rgba(16, 185, 129, 0.2);
+}
+
+.badge-image {
+  background-color: rgba(99, 102, 241, 0.12);
+  color: #4F46E5;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+html.dark .badge-image {
+  color: #818CF8;
+  background-color: rgba(99, 102, 241, 0.2);
+}
+
+.badge-video {
+  background-color: rgba(244, 63, 94, 0.12);
+  color: #E11D48;
+  border: 1px solid rgba(244, 63, 94, 0.25);
+}
+html.dark .badge-video {
+  color: #FB7185;
+  background-color: rgba(244, 63, 94, 0.2);
+}
+
+.badge-presentation {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #D97706;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+html.dark .badge-presentation {
+  color: #FBBF24;
+  background-color: rgba(245, 158, 11, 0.2);
+}
+
+.badge-code {
+  background-color: rgba(6, 182, 212, 0.12);
+  color: #0891B2;
+  border: 1px solid rgba(6, 182, 212, 0.25);
+}
+html.dark .badge-code {
+  color: #22D3EE;
+  background-color: rgba(6, 182, 212, 0.2);
+}
+
+/* Кнопка швидкого повернення вгору */
+#scroll-to-top {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
+}
+
+#scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#scroll-to-top:hover {
+  transform: translateY(-4px) scale(1.05);
+}

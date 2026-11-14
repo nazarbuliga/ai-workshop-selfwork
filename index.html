@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ШІ-майстерня — Розумний веб-хаб інструментів штучного інтелекту</title>
+  
+  <meta name="description" content="ШІ-майстерня — інтерактивний веб-хаб та каталог інструментів штучного інтелекту для навчання, творчості та роботи. Підбір нейромереж за 4 параметрами: завдання, бюджет, безкоштовні тарифи та тип результату.">
+  <meta name="keywords" content="штучний інтелект, ШІ, каталог ШІ, підбір нейромереж, ChatGPT, Claude, Midjourney, Gamma, Cursor, генеративний ШІ, автоматизація, дизайн, програмування">
+  <meta name="author" content="Команда платформи ШІ-Майстерня">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ШІ-майстерня — Розумний веб-хаб інструментів штучного інтелекту">
+  <meta property="og:description" content="Інтерактивний підбір ШІ за 4 параметрами: завдання, бюджет, безкоштовний тариф та тип результату.">
+  <meta property="og:url" content="https://ai-workshop.dev">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Шрифти Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Typed.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+  <!-- Swiper.js JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Кастомні стилі -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white relative">
+
+  <!-- Плаваючі фонові градієнти -->
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-2"></div>
+  <div class="glow-blob glow-blob-3"></div>
+
+  <!-- ШАПКА САЙТУ -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group focus:outline-none shrink-0" aria-label="ШІ-майстерня — Головна">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </div>
+        <div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent block leading-tight">
+            ШІ-Майстерня
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:block tracking-wide">
+            Каталог інструментів штучного інтелекту
+          </span>
+        </div>
+      </a>
+
+      <!-- Головне меню між сторінками -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="index.html" class="px-3 py-2 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 font-bold transition">
+          Головна
+        </a>
+        <a href="catalog.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Каталог ШІ
+        </a>
+        <a href="compare.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Порівняння
+        </a>
+        <a href="favorites.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Обране
+        </a>
+        <a href="suggest.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Додати ШІ
+        </a>
+        <a href="about.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Про проєкт
+        </a>
+      </nav>
+
+      <!-- Панель дій -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="compare.html" class="relative p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Порівняння">
+          <i data-lucide="scale" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="compare-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-indigo-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
+        </a>
+        <a href="favorites.html" class="relative p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Обране">
+          <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="fav-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-rose-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
+        </a>
+        <button type="button" class="theme-toggle-btn p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Перемкнути тему">
+          <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-sun hidden text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-moon text-indigo-600"></i>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="md:hidden p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Відкрити меню">
+          <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобільне меню -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col justify-end">
+    <div class="bg-white dark:bg-slate-900 rounded-t-3xl p-6 space-y-4 max-h-[85vh] overflow-y-auto border-t border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <span class="font-extrabold text-base text-slate-900 dark:text-white">Сторінки сервісу</span>
+        <button type="button" id="mobile-menu-close" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Закрити меню">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex flex-col space-y-2 text-base font-semibold">
+        <a href="index.html" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-3">
+          <i data-lucide="home" class="w-5 h-5"></i> Головна сторінка
+        </a>
+        <a href="catalog.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="grid" class="w-5 h-5 text-indigo-600"></i> Каталог ШІ (24+ інструментів)
+        </a>
+        <a href="compare.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="scale" class="w-5 h-5 text-indigo-600"></i> Порівняння сервісів
+        </a>
+        <a href="favorites.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="heart" class="w-5 h-5 text-rose-500"></i> Моя майстерня / Обране
+        </a>
+        <a href="suggest.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-600"></i> Додати новий ШІ
+        </a>
+        <a href="about.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="info" class="w-5 h-5 text-indigo-600"></i> Про платформу
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-grow">
+
+    <!-- HERO З ЖИВИМ ДРУКОМ TYPED.JS -->
+    <section class="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        
+        <!-- Бейдж статусу -->
+        <div class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-indigo-100/80 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/80 text-indigo-800 dark:text-indigo-300 text-xs font-bold mb-6 backdrop-blur-sm shadow-sm max-w-full text-center">
+          <span class="live-pulse-dot"></span>
+          <span class="leading-relaxed break-words text-[11px] sm:text-xs">Платформа нового покоління • 24+ перевірені нейромережі • База 2026</span>
+        </div>
+
+        <!-- Головний заголовок із Typed.js -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-tight mb-6">
+          Знайдіть ідеальний ШІ-інструмент <br class="hidden sm:inline">
+          <span id="typed-text" class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 bg-clip-text text-transparent"></span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+          Інтерактивний каталог та персоналізований помічник для розробників, дизайнерів, аналітиків та авторів контенту. Миттєвий підбір сервісів за 4 параметрами: завдання, бюджет, безкоштовні плани та 5 типів результату.
+        </p>
+
+        <!-- Кнопки швидкого переходу -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <a href="#wizard" class="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-base shadow-lg shadow-indigo-600/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+            <i data-lucide="wand-2" class="w-5 h-5"></i>
+            <span>Підібрати через Майстер (4 кроки)</span>
+          </a>
+          <a href="catalog.html" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold rounded-2xl text-base border border-slate-200 dark:border-slate-700 shadow-sm transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+            <i data-lucide="grid" class="w-5 h-5 text-indigo-500"></i>
+            <span>Відкрити весь каталог (24 ШІ)</span>
+          </a>
+        </div>
+
+        <!-- Жива телеметрія сервісу -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+          <div class="clay-card p-5 rounded-2xl">
+            <div class="text-3xl font-black text-indigo-600 dark:text-indigo-400 mb-1">24</div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Актуальні ШІ-сервіси</div>
+          </div>
+          <div class="clay-card p-5 rounded-2xl">
+            <div class="text-3xl font-black text-purple-600 dark:text-purple-400 mb-1">5</div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Типів результату</div>
+          </div>
+          <div class="clay-card p-5 rounded-2xl">
+            <div class="text-3xl font-black text-emerald-600 dark:text-emerald-400 mb-1">22+</div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Free / Freemium тарифи</div>
+          </div>
+          <div class="clay-card p-5 rounded-2xl">
+            <div class="text-3xl font-black text-amber-500 mb-1">100%</div>
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Перевірені промпти</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- СЕКЦІЯ ТРЕНДОВИХ ШІ З SWIPER КАРУСЕЛЛЮ -->
+    <section class="py-16 md:py-24 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/80 text-amber-600 dark:text-amber-400 rounded-full text-xs font-bold mb-2">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+              <span>Вибір розробників та креаторів 2026</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+              ТОП Трендових ШІ-інструментів
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="swiper-prev-btn" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Попередній слайд">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button type="button" id="swiper-next-btn" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Наступний слайд">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Контейнер Swiper -->
+        <div class="swiper trending-swiper pb-10">
+          <div class="swiper-wrapper" id="trending-swiper-wrapper">
+            <!-- Динамічно рендериться зі списку сервісів -->
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- СЕКЦІЯ: 5 КАТЕГОРІЙ РЕЗУЛЬТАТУ -->
+    <section class="py-16 md:py-24 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-full text-xs font-bold mb-2">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>5 форматів результату</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Оберіть бажаний тип результату
+          </h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+            Клікніть на категорію, щоб миттєво відкрити каталог із потрібним активованим фільтром.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Текст -->
+          <a href="catalog.html?type=text" class="clay-card rounded-3xl p-6 flex flex-col justify-between group transition">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <i data-lucide="file-text" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-1">Текст</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Статті, реферати, аналіз документів, переклади.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <span>5 сервісів</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+            </div>
+          </a>
+
+          <!-- Зображення -->
+          <a href="catalog.html?type=image" class="clay-card rounded-3xl p-6 flex flex-col justify-between group transition">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <i data-lucide="image" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-1">Зображення</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ілюстрації, векторні SVG, концепт-арт, банери.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+              <span>5 сервісів</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+            </div>
+          </a>
+
+          <!-- Відео -->
+          <a href="catalog.html?type=video" class="clay-card rounded-3xl p-6 flex flex-col justify-between group transition">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <i data-lucide="video" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-1">Відео</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Кінематографічні кліпи, аватари, автосубтитри.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-rose-600 dark:text-rose-400">
+              <span>5 сервісів</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+            </div>
+          </a>
+
+          <!-- Презентація -->
+          <a href="catalog.html?type=presentation" class="clay-card rounded-3xl p-6 flex flex-col justify-between group transition">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <i data-lucide="presentation" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-1">Презентація</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Слайди, пітч-деки, інтерактивні звіти за 1 клік.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-amber-600 dark:text-amber-400">
+              <span>4 сервіси</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+            </div>
+          </a>
+
+          <!-- Код -->
+          <a href="catalog.html?type=code" class="clay-card rounded-3xl p-6 flex flex-col justify-between group transition">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-600 dark:bg-cyan-950 dark:text-cyan-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <i data-lucide="code-2" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-1">Код</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Автодоповнення, верстка, дебаг та архітектура.</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-cyan-600 dark:text-cyan-400">
+              <span>5 сервісів</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- СЕКЦІЯ: МАЙСТЕР ПІДБОРУ ШІ (WIZARD) -->
+    <section id="wizard" class="py-16 md:py-24 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 rounded-full text-xs font-bold mb-3">
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+            <span>ШІ-Асистент вибору</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Інтерактивний майстер підбору ШІ
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-xl mx-auto">
+            Дайте відповідь на 3 простих питання — алгоритм підрахує сумісність у відсотках і підготує персоналізований ТОП-3.
+          </p>
+        </div>
+
+        <div class="clay-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="mb-8">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">
+              <span id="wizard-step-badge">Крок 1 з 4</span>
+              <span>Підбір у реальному часі</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="wizard-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full transition-all duration-300" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <div id="wizard-container"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- СЕКЦІЯ: FAQ -->
+    <section class="py-16 md:py-24 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 rounded-full text-xs font-bold mb-3">
+            <i data-lucide="help-circle" class="w-4 h-4"></i>
+            <span>База знань</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+            Часті запитання (FAQ)
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+            Відповіді на актуальні питання користувачів щодо вибору, лімітів та тарифів ШІ.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <details class="group p-5 rounded-2xl clay-card transition">
+            <summary class="flex items-center justify-between font-bold text-base text-slate-900 dark:text-white cursor-pointer list-none">
+              <span>Чи безпечно використовувати генеративний ШІ для комерційних та робочих завдань?</span>
+              <span class="p-1 rounded-lg group-open:rotate-180 transition-transform duration-200 text-indigo-600">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
+            </summary>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+              Так, більшість провідних постачальників (OpenAI, Anthropic, DeepSeek, Cursor) забезпечують суворі стандарти конфіденційності та шифрування даних. У нашому каталозі зазначені умови ліцензування, наявність відкритого коду та політики безпеки кожного окремого сервісу.
+            </p>
+          </details>
+
+          <details class="group p-5 rounded-2xl clay-card transition">
+            <summary class="flex items-center justify-between font-bold text-base text-slate-900 dark:text-white cursor-pointer list-none">
+              <span>Які ШІ-інструменти надають найкращі безкоштовні тарифи без кредитної картки?</span>
+              <span class="p-1 rounded-lg group-open:rotate-180 transition-transform duration-200 text-indigo-600">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
+            </summary>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+              Серед перевірених безкоштовних варіантів: <strong>DeepSeek</strong> (100% Free аналітика та кодинг), <strong>FLUX.1</strong> (відкрита графіка через HuggingFace та Fal.ai), а також безкоштовні щоденні ліміти в ChatGPT (GPT-4o mini), Claude, Luma Dream Machine, Kling AI, Gamma та Recraft без потреби прив'язувати банківську картку.
+            </p>
+          </details>
+
+          <details class="group p-5 rounded-2xl clay-card transition">
+            <summary class="flex items-center justify-between font-bold text-base text-slate-900 dark:text-white cursor-pointer list-none">
+              <span>Як працює Майстер підбору інструментів у сервісі?</span>
+              <span class="p-1 rounded-lg group-open:rotate-180 transition-transform duration-200 text-indigo-600">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
+            </summary>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+              Майстер аналізує ваші відповіді щодо бажаного формату результату, сфери застосування та бюджету. Алгоритм зважує релевантність кожного параметра та формує оцінку сумісності у відсотках (Compatibility Score).
+            </p>
+          </details>
+
+          <details class="group p-5 rounded-2xl clay-card transition">
+            <summary class="flex items-center justify-between font-bold text-base text-slate-900 dark:text-white cursor-pointer list-none">
+              <span>Де зберігаються дані про мої додані сервіси, Обране та Порівняння?</span>
+              <span class="p-1 rounded-lg group-open:rotate-180 transition-transform duration-200 text-indigo-600">
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+              </span>
+            </summary>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed border-t border-slate-100 dark:border-slate-800 pt-3">
+              Усі ваші персональні налаштування, списки обраних сервісів, таблиці порівняння, вибір теми оформлення та запропоновані нові інструменти надійно зберігаються у локальному сховищі вашого браузера (localStorage) без потреби у сторонній реєстрації.
+            </p>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПІДВАЛ -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm mt-auto relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-white text-base block">ШІ-Майстерня</span>
+            <span class="text-xs text-slate-500">Платформа вибору нейромереж для роботи та творчості</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-400">
+          <a href="index.html" class="hover:text-white text-indigo-400 transition">Головна</a>
+          <a href="catalog.html" class="hover:text-white transition">Каталог</a>
+          <a href="compare.html" class="hover:text-white transition">Порівняння</a>
+          <a href="favorites.html" class="hover:text-white transition">Обране</a>
+          <a href="suggest.html" class="hover:text-white transition">Додати ШІ</a>
+          <a href="about.html" class="hover:text-white transition">Про платформу</a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-400 transition flex items-center gap-1">
+            Спільнота GitHub <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+        <p>© 2026 ШІ-Майстерня. Незалежний каталог та навігатор у світі штучного інтелекту.</p>
+        <p>Всі права захищено. Безпечний, швидкий та зручний вибір нейромереж.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНІ ВІКНА -->
+  <div id="tool-details-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="tool-details-content" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-2xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl modal-animate"></div>
+  </div>
+
+  <div id="compare-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-5xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl modal-animate max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+        <div class="flex items-center gap-2">
+          <div class="p-2 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 rounded-xl">
+            <i data-lucide="scale" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Порівняння ШІ-інструментів</h3>
+            <p class="text-xs text-slate-500">Порівняння до 4 сервісів за ключовими критеріями</p>
+          </div>
+        </div>
+        <button type="button" onclick="AIWorkshopFavorites.closeCompareModal()" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Закрити порівняння">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="compare-content" class="overflow-y-auto flex-grow pr-1"></div>
+    </div>
+  </div>
+
+  <div id="favorites-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-3xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl modal-animate max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-4">
+        <div class="flex items-center gap-2">
+          <div class="p-2 bg-rose-50 dark:bg-rose-950 text-rose-500 rounded-xl">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Збережені ШІ-інструменти (Обране)</h3>
+            <p class="text-xs text-slate-500">Швидкий доступ до ваших улюблених сервісів</p>
+          </div>
+        </div>
+        <button type="button" onclick="AIWorkshopFavorites.closeFavoritesModal()" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Закрити обране">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="favorites-content" class="overflow-y-auto flex-grow pr-1"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <button type="button" id="scroll-to-top" class="fixed bottom-6 left-6 z-40 p-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl shadow-xl shadow-indigo-600/30 transition transform" aria-label="Повернутися на початок">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- СКРИПТИ -->
+  <script src="js/data.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/wizard.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Ініціалізація Typed.js у Hero секції
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.Typed) {
+        new Typed('#typed-text', {
+          strings: [
+            'для програмування та коду',
+            'для генерації фотореалістичних артів',
+            'для швидкого монтажу відео',
+            'для створення інтерактивних слайдів',
+            'для глибоких досліджень та текстів'
+          ],
+          typeSpeed: 45,
+          backSpeed: 25,
+          backDelay: 1800,
+          loop: true
+        });
+      }
+
+      // Ініціалізація Swiper каруселі для трендових ШІ
+      const trendingWrapper = document.getElementById('trending-swiper-wrapper');
+      if (trendingWrapper) {
+        const allServices = window.AIWorkshopData.getAllAvailableServices();
+        const topTrending = [...allServices].sort((a, b) => b.popularity - a.popularity).slice(0, 8);
+
+        trendingWrapper.innerHTML = topTrending.map(item => `
+          <div class="swiper-slide">
+            <article class="clay-card rounded-3xl p-6 h-full flex flex-col justify-between transition group">
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  ${window.AIWorkshopData.renderServiceBadge(item)}
+                  <div>
+                    <h4 class="font-extrabold text-slate-900 dark:text-white text-base">${item.name}</h4>
+                    <span class="text-xs font-bold text-amber-500">★ ${item.rating} • ${item.priceLabel}</span>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 mb-3">${item.description}</p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <button type="button" onclick="AIWorkshopModal.open('${item.id}')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                  Детальніше <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="p-1.5 text-slate-400 hover:text-indigo-600">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        `).join('');
+
+        if (window.lucide) window.lucide.createIcons();
+
+        if (window.Swiper) {
+          new Swiper('.trending-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 16,
+            loop: true,
+            autoplay: {
+              delay: 3500,
+              disableOnInteraction: false
+            },
+            pagination: {
+              el: '.swiper-pagination',
+              clickable: true
+            },
+            navigation: {
+              nextEl: '#swiper-next-btn',
+              prevEl: '#swiper-prev-btn'
+            },
+            breakpoints: {
+              640: { slidesPerView: 2, spaceBetween: 20 },
+              1024: { slidesPerView: 3, spaceBetween: 24 }
+            }
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

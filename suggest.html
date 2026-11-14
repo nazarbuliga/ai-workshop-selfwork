@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запропонувати новий ШІ — ШІ-Майстерня</title>
+  
+  <meta name="description" content="Додайте новий ШІ-сервіс до каталогу з миттєвим попереднім переглядом картки та валідацією полів.">
+  <meta name="keywords" content="додати ШІ, каталог нейромереж, спільнота веброзробників, штучний інтелект">
+  <meta name="author" content="Команда платформи ШІ-Майстерня">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Шрифти Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Кастомні стилі -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white relative">
+
+  <div class="glow-blob glow-blob-1"></div>
+  <div class="glow-blob glow-blob-2"></div>
+
+  <!-- ШАПКА САЙТУ -->
+  <header class="sticky top-0 z-40 glass-header">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group focus:outline-none shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </div>
+        <div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent block leading-tight">
+            ШІ-Майстерня
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:block tracking-wide">
+            Каталог інструментів штучного інтелекту
+          </span>
+        </div>
+      </a>
+
+      <!-- Меню -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="index.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Головна
+        </a>
+        <a href="catalog.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Каталог ШІ
+        </a>
+        <a href="compare.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Порівняння
+        </a>
+        <a href="favorites.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Обране
+        </a>
+        <a href="suggest.html" class="px-3 py-2 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 font-bold transition">
+          Додати ШІ
+        </a>
+        <a href="about.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Про проєкт
+        </a>
+      </nav>
+
+      <!-- Панель дій -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="compare.html" class="relative p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Порівняння">
+          <i data-lucide="scale" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="compare-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-indigo-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
+        </a>
+        <a href="favorites.html" class="relative p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Обране">
+          <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="fav-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-rose-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
+        </a>
+        <button type="button" class="theme-toggle-btn p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Перемкнути тему">
+          <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-sun hidden text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-moon text-indigo-600"></i>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="md:hidden p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Відкрити меню">
+          <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобільне меню -->
+  <div id="mobile-menu-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col justify-end">
+    <div class="bg-white dark:bg-slate-900 rounded-t-3xl p-6 space-y-4 max-h-[85vh] overflow-y-auto border-t border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <span class="font-extrabold text-base text-slate-900 dark:text-white">Сторінки сервісу</span>
+        <button type="button" id="mobile-menu-close" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Закрити меню">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="flex flex-col space-y-2 text-base font-semibold">
+        <a href="index.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="home" class="w-5 h-5 text-indigo-600"></i> Головна сторінка
+        </a>
+        <a href="catalog.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="grid" class="w-5 h-5 text-indigo-600"></i> Каталог ШІ (24+ інструментів)
+        </a>
+        <a href="compare.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="scale" class="w-5 h-5 text-indigo-600"></i> Порівняння сервісів
+        </a>
+        <a href="favorites.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="heart" class="w-5 h-5 text-rose-500"></i> Моя майстерня / Обране
+        </a>
+        <a href="suggest.html" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-3">
+          <i data-lucide="plus-circle" class="w-5 h-5"></i> Додати новий ШІ
+        </a>
+        <a href="about.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+          <i data-lucide="info" class="w-5 h-5 text-indigo-600"></i> Про платформу
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОСНОВНИЙ ВМІСТ -->
+  <main class="flex-grow py-8 sm:py-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Хлібні крихти -->
+      <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-6" aria-label="Хлібні крихти">
+        <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1">
+          <i data-lucide="home" class="w-3.5 h-3.5"></i> Головна
+        </a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+        <span class="text-indigo-600 dark:text-indigo-400 font-bold">Додати новий ШІ</span>
+      </nav>
+
+      <!-- Заголовок -->
+      <div class="mb-10 text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-900/80 text-purple-600 dark:text-purple-400 rounded-full text-xs font-bold mb-2">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Спільнота авторів та розробників</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          Запропонуйте новий ШІ-інструмент
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+          Заповнюйте форму ліворуч — праворуч автоматично рендериться жива інтерактивна картка сервісу так, як вона виглядатиме в каталозі!
+        </p>
+      </div>
+
+      <!-- Двоколонкова сітка: Форма + Live Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
+        
+        <!-- Ліва колонка: Форма -->
+        <div class="lg:col-span-7">
+          <form id="suggest-tool-form" class="clay-card rounded-3xl p-6 sm:p-8 space-y-6" novalidate>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="tool-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                  Назва сервісу <span class="text-rose-500">*</span>
+                </label>
+                <input type="text" id="tool-name" placeholder="Наприклад: Suno AI, Midjourney" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <p id="tool-name-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+              </div>
+
+              <div>
+                <label for="tool-url" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                  Офіційний сайт (URL) <span class="text-rose-500">*</span>
+                </label>
+                <input type="url" id="tool-url" placeholder="https://example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <p id="tool-url-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="tool-tagline" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                Короткий слоган <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="tool-tagline" placeholder="Коротко про головну перевагу сервісу..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <p id="tool-tagline-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+            </div>
+
+            <!-- Типи результату -->
+            <div>
+              <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+                Тип результату (оберіть хоча б один) <span class="text-rose-500">*</span>
+              </span>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-medium">
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer">
+                  <input type="checkbox" name="newToolTypes" value="text" checked class="rounded text-indigo-600">
+                  <span>Текст</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer">
+                  <input type="checkbox" name="newToolTypes" value="image" class="rounded text-indigo-600">
+                  <span>Зображення</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer">
+                  <input type="checkbox" name="newToolTypes" value="video" class="rounded text-indigo-600">
+                  <span>Відео</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer">
+                  <input type="checkbox" name="newToolTypes" value="presentation" class="rounded text-indigo-600">
+                  <span>Презентація</span>
+                </label>
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 cursor-pointer">
+                  <input type="checkbox" name="newToolTypes" value="code" class="rounded text-indigo-600">
+                  <span>Код</span>
+                </label>
+              </div>
+              <p id="tool-types-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="tool-task" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                  Основне завдання
+                </label>
+                <select id="tool-task" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium">
+                  <option value="learning">Навчання та дослідження</option>
+                  <option value="copywriting">Копірайтинг і тексти</option>
+                  <option value="design">Дизайн та генерація артів</option>
+                  <option value="video">Створення та монтаж відео</option>
+                  <option value="programming">Програмування та розробка</option>
+                  <option value="presentation">Створення презентацій</option>
+                  <option value="analytics">Аналітика та документи</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="tool-price" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                  Вартість ($/міс) <span class="text-rose-500">*</span>
+                </label>
+                <input type="number" id="tool-price" min="0" step="1" value="0" placeholder="0" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <p id="tool-price-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+              </div>
+
+              <div>
+                <span class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                  Тип тарифу
+                </span>
+                <div class="flex items-center gap-2 pt-2 text-xs">
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="radio" name="newToolFreeType" value="free" class="text-indigo-600"> Free
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="radio" name="newToolFreeType" value="freemium" checked class="text-indigo-600"> Freemium
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="radio" name="newToolFreeType" value="paid" class="text-indigo-600"> Paid
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="tool-free-details" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                Умови безкоштовного тарифу <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="tool-free-details" placeholder="Наприклад: Щоденні 50 кредитів або безкоштовний базовий план..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <p id="tool-free-details-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+            </div>
+
+            <div>
+              <label for="tool-desc" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                Повний опис сервісу (від 20 символів) <span class="text-rose-500">*</span>
+              </label>
+              <textarea id="tool-desc" rows="3" placeholder="Опишіть можливості, сильні сторони та особливості використання сервісу..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <p id="tool-desc-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+            </div>
+
+            <div>
+              <label for="tool-prompt" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                Зразок готового промпту для тестування <span class="text-rose-500">*</span>
+              </label>
+              <textarea id="tool-prompt" rows="2" placeholder="Наведіть якісний промпт для швидкого тесту..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <p id="tool-prompt-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-700 flex justify-end">
+              <button type="submit" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-indigo-600/30 flex items-center gap-2">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Опублікувати в каталозі</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- Права колонка: Інтерактивний Live Preview -->
+        <div class="lg:col-span-5 sticky top-28">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="eye" class="w-4 h-4 text-indigo-500"></i>
+              Попередній перегляд (Live Card Preview)
+            </h2>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              Оновлюється на льоту
+            </span>
+          </div>
+
+          <!-- Макет живої картки -->
+          <article class="clay-card rounded-3xl p-6 transition relative overflow-hidden group">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <div id="preview-badge" class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl font-bold shadow-md bg-indigo-600">
+                  S
+                </div>
+                <div>
+                  <h4 id="preview-name" class="font-extrabold text-slate-900 dark:text-white text-lg leading-snug">
+                    Назва інструменту
+                  </h4>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="text-xs font-bold text-amber-500">★ 4.8</span>
+                    <span class="text-xs text-slate-400">•</span>
+                    <span id="preview-price" class="text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                      $0 (Free)
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button type="button" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400" title="Порівняти">
+                  <i data-lucide="scale" class="w-4 h-4"></i>
+                </button>
+                <button type="button" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400" title="В обране">
+                  <i data-lucide="heart" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <p id="preview-tagline" class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2 italic">
+              "Короткий слоган вашого ШІ з'явиться тут"
+            </p>
+            <p id="preview-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4 line-clamp-3">
+              Тут відображатиметься повний опис сервісу, його сильні сторони, особливості та практична користь для користувача...
+            </p>
+
+            <div id="preview-types" class="flex flex-wrap gap-1.5 mb-3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold badge-text">Текст</span>
+            </div>
+
+            <div class="text-[11px] py-1.5 px-3 rounded-xl mb-4 flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/50">
+              <i data-lucide="gift" class="w-3.5 h-3.5 shrink-0"></i>
+              <span id="preview-free-details" class="truncate">Умови безкоштовного плану</span>
+            </div>
+
+            <div class="p-3 bg-slate-900 rounded-xl text-slate-200 text-xs mb-4">
+              <div class="text-[10px] font-bold text-indigo-400 uppercase tracking-wider mb-1 flex items-center gap-1">
+                <i data-lucide="sparkles" class="w-3 h-3"></i> Зразок промпту:
+              </div>
+              <p id="preview-prompt" class="font-mono text-[11px] text-slate-300 line-clamp-2">
+                Приклад робочого промпту з'явиться тут...
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-400">Попередній перегляд</span>
+              <span class="p-2 text-slate-400">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </span>
+            </div>
+          </article>
+        </div>
+
+      </div>
+
+      <!-- Список раніше доданих користувачем сервісів -->
+      <section class="clay-card rounded-3xl p-6 sm:p-8" aria-labelledby="custom-list-heading">
+        <h2 id="custom-list-heading" class="text-xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+          <i data-lucide="database" class="w-5 h-5 text-indigo-600"></i>
+          Раніше додані вами сервіси (у цьому браузері)
+        </h2>
+        <p class="text-xs text-slate-500 mb-6">Всі інструменти, додані через форму, зберігаються у вашому сховищі localStorage та автоматично доступні в каталозі.</p>
+        
+        <div id="user-custom-list" class="divide-y divide-slate-100 dark:divide-slate-800">
+          <!-- Динамічно -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ПІДВАЛ -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm mt-auto relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-white text-base block">ШІ-Майстерня</span>
+            <span class="text-xs text-slate-500">Платформа пошуку та порівняння нейромереж 2026</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-400">
+          <a href="index.html" class="hover:text-white transition">Головна</a>
+          <a href="catalog.html" class="hover:text-white transition">Каталог</a>
+          <a href="compare.html" class="hover:text-white transition">Порівняння</a>
+          <a href="favorites.html" class="hover:text-white transition">Обране</a>
+          <a href="suggest.html" class="hover:text-white text-indigo-400 transition">Додати ШІ</a>
+          <a href="about.html" class="hover:text-white transition">Про платформу</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
+        <p>© 2026 ШІ-Майстерня. Варіант 2: Каталог інструментів штучного інтелекту.</p>
+        <p>Платформа створена з використанням сучасних вебстандартів HTML5/ES6+.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- СКРИПТИ -->
+  <script src="js/data.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Живе оновлення попереднього перегляду (Live Preview)
+    function updateLivePreview() {
+      const name = document.getElementById('tool-name').value.trim() || 'Назва інструменту';
+      const tagline = document.getElementById('tool-tagline').value.trim() || 'Короткий слоган вашого ШІ з\'явиться тут';
+      const desc = document.getElementById('tool-desc').value.trim() || 'Тут відображатиметься повний опис сервісу...';
+      const priceVal = parseFloat(document.getElementById('tool-price').value) || 0;
+      const freeDetails = document.getElementById('tool-free-details').value.trim() || 'Умови безкоштовного плану';
+      const prompt = document.getElementById('tool-prompt').value.trim() || 'Приклад робочого промпту...';
+
+      document.getElementById('preview-name').textContent = name;
+      document.getElementById('preview-badge').textContent = name.charAt(0).toUpperCase() || 'S';
+      document.getElementById('preview-tagline').textContent = `"${tagline}"`;
+      document.getElementById('preview-desc').textContent = desc;
+      document.getElementById('preview-price').textContent = priceVal === 0 ? '$0 (Free)' : `$${priceVal}/міс`;
+      document.getElementById('preview-free-details').textContent = freeDetails;
+      document.getElementById('preview-prompt').textContent = prompt;
+
+      // Оновлення бейджів типів результату
+      const selected = [];
+      document.querySelectorAll('input[name="newToolTypes"]:checked').forEach(cb => selected.push(cb.value));
+      const typesContainer = document.getElementById('preview-types');
+      if (typesContainer) {
+        if (selected.length === 0) {
+          typesContainer.innerHTML = '<span class="text-[10px] text-slate-400">Оберіть типи результату</span>';
+        } else {
+          typesContainer.innerHTML = selected.map(rt => {
+            const def = window.AIWorkshopData.RESULT_TYPES[rt];
+            return `<span class="px-2 py-0.5 rounded text-[11px] font-semibold badge-${rt}">${def ? def.label : rt}</span>`;
+          }).join('');
+        }
+      }
+    }
+
+    function renderCustomList() {
+      const container = document.getElementById('user-custom-list');
+      if (!container) return;
+
+      const esc = window.escapeHtml || (s => String(s ?? ''));
+      const customs = JSON.parse(localStorage.getItem('ai_workshop_custom_services') || '[]');
+      if (customs.length === 0) {
+        container.innerHTML = `
+          <div class="py-8 text-center text-xs text-slate-500">
+            Ви ще не додавали власних інструментів. Спробуйте додати новий сервіс через форму вище!
+          </div>
+        `;
+      } else {
+        container.innerHTML = customs.map(item => `
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              ${window.AIWorkshopData && window.AIWorkshopData.renderServiceBadge ? window.AIWorkshopData.renderServiceBadge(item, 'w-10 h-10 rounded-xl shrink-0') : `<div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold shrink-0" style="background-color: ${item.badgeColor || '#4F46E5'}">${esc(item.name.charAt(0))}</div>`}
+              <div>
+                <h5 class="font-bold text-sm text-slate-900 dark:text-white">${esc(item.name)}</h5>
+                <p class="text-xs text-slate-500">${esc(item.tagline)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">${esc(item.priceLabel)}</span>
+              <button type="button" onclick="deleteCustomService('${item.id}')" class="p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-xl transition" title="Видалити">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function deleteCustomService(id) {
+      const customs = JSON.parse(localStorage.getItem('ai_workshop_custom_services') || '[]');
+      const filtered = customs.filter(c => c.id !== id);
+      localStorage.setItem('ai_workshop_custom_services', JSON.stringify(filtered));
+      renderCustomList();
+      window.showToast('Сервіс видалено з локальної бази', 'info');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Слухачі для Live Preview
+      const inputs = document.querySelectorAll('#suggest-tool-form input, #suggest-tool-form textarea, #suggest-tool-form select');
+      inputs.forEach(inp => {
+        inp.addEventListener('input', updateLivePreview);
+        inp.addEventListener('change', updateLivePreview);
+      });
+      updateLivePreview();
+      renderCustomList();
+
+      // Після відправки форми оновлюємо список
+      document.getElementById('suggest-tool-form')?.addEventListener('submit', () => {
+        setTimeout(() => {
+          renderCustomList();
+          updateLivePreview();
+        }, 100);
+      });
+    });
+  </script>
+</body>
+</html>
