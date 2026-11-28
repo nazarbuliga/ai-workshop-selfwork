@@ -1,0 +1,76 @@
+name: CI/CD Quality Audit & Deploy
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate:
+    name: Validate HTML, JSON & JS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate JSON Data & JS Syntax
+        run: |
+          node -e "const fs=require('fs'); const data=JSON.parse(fs.readFileSync('data/tools.json','utf8')); if(!Array.isArray(data)||data.length<20) throw new Error('Invalid tools.json'); console.log('Validated tools.json:', data.length, 'services');"
+          for f in js/*.js; do node --check "$f" && echo "Syntax OK: $f"; done
+
+      - name: Check Required Pages & Assets
+        run: |
+          for file in index.html catalog.html compare.html favorites.html suggest.html about.html css/style.css data/tools.json assets/logo.svg robots.txt sitemap.xml; do
+            test -f "$file" || (echo "Missing required file: $file" && exit 1)
+          done
+          echo "All core artifacts verified."
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Site Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  deploy-vercel:
+    name: Deploy to Vercel (when VERCEL_TOKEN is configured)
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.VERCEL_TOKEN != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Deploy Production Build to Vercel
+        run: vercel deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}

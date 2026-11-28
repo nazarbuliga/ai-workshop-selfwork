@@ -3,133 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Про платформу та методологію — ШІ-Майстерня</title>
-  
-  <meta name="description" content="Офіційна сторінка платформи ШІ-Майстерня: Промпт-паспорт розробки, архітектура, методологія тестування та стандарти якості вебдодатку.">
-  <meta name="keywords" content="каталог ШІ, промпт-паспорт, вебдизайн, штучний інтелект, нейромережі 2026, незалежне тестування">
-  <meta name="author" content="Команда платформи ШІ-Майстерня">
+  <title>Про платформу та контакти — ШІ-Майстерня</title>
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Методологія проєкту ШІ-Майстерня: Промпт-паспорт, матриця лабораторних 1–12, мультимедіа, QR-генератор та форма зворотного зв'язку.">
+  <meta name="keywords" content="про проєкт ШІ-майстерня, промпт-паспорт, зворотний зв'язок, QR-код, САПР Львівська політехніка">
+  <meta name="author" content="Булига Назарій — Кафедра САПР, НУ «Львівська політехніка»">
+  <link rel="canonical" href="https://nazarbuliga.github.io/ai-workshop-selfwork/about.html">
 
-  <!-- Шрифти Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="ШІ-Майстерня">
+  <meta property="og:title" content="Про платформу та контакти — ШІ-Майстерня">
+  <meta property="og:description" content="Промпт-паспорт, матриця ЛР 1–12, QR-код для мобільного тестування та валідована форма зворотного зв'язку.">
+  <meta property="og:url" content="https://nazarbuliga.github.io/ai-workshop-selfwork/about.html">
+  <meta property="og:image" content="https://nazarbuliga.github.io/ai-workshop-selfwork/assets/og-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
+    (function() {
+      try {
+        var t = localStorage.getItem('ai_workshop_theme');
+        if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
         }
-      }
-    }
+      } catch (e) {}
+    })();
   </script>
 
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Кастомні стилі -->
+  <link rel="stylesheet" href="css/tailwind.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white relative">
 
-  <div class="glow-blob glow-blob-1"></div>
-  <div class="glow-blob glow-blob-3"></div>
+  <div class="glow-blob glow-blob-1" aria-hidden="true"></div>
+  <div class="glow-blob glow-blob-3" aria-hidden="true"></div>
 
   <!-- ШАПКА САЙТУ -->
   <header class="sticky top-0 z-40 glass-header">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
-      <a href="index.html" class="flex items-center gap-2 sm:gap-3 group focus:outline-none shrink-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition shrink-0">
-          <i data-lucide="sparkles" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-        </div>
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 rounded-2xl p-1 -ml-1" aria-label="ШІ-майстерня — Головна">
+        <img src="assets/logo.svg" alt="Логотип ШІ-Майстерня" width="44" height="44" class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition shrink-0">
         <div>
-          <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent block leading-tight">
+          <span class="text-base sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent block leading-tight">
             ШІ-Майстерня
           </span>
-          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:block tracking-wide">
+          <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 hidden sm:block tracking-wide">
             Каталог інструментів штучного інтелекту
           </span>
         </div>
       </a>
 
-      <!-- Меню -->
-      <nav class="hidden md:flex items-center gap-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
-        <a href="index.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700 dark:text-slate-300" aria-label="Головна навігація">
+        <a href="index.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
           Головна
         </a>
-        <a href="catalog.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <a href="catalog.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
           Каталог ШІ
         </a>
-        <a href="compare.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <a href="compare.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
           Порівняння
         </a>
-        <a href="favorites.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <a href="favorites.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
           Обране
         </a>
-        <a href="suggest.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <a href="suggest.html" class="px-3 py-2 rounded-xl hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
           Додати ШІ
         </a>
-        <a href="about.html" class="px-3 py-2 rounded-xl text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 font-bold transition">
+        <a href="about.html" class="px-3 py-2 rounded-xl text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 font-bold transition whitespace-nowrap" aria-current="page">
           Про платформу
         </a>
       </nav>
 
-      <!-- Панель дій -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a href="compare.html" class="relative p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Порівняння">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <a href="compare.html" class="relative min-w-[38px] min-h-[38px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Порівняння сервісів" aria-label="Перейти до порівняння сервісів">
           <i data-lucide="scale" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           <span id="compare-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-indigo-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
         </a>
-        <a href="favorites.html" class="relative p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Обране">
+        <a href="favorites.html" class="relative min-w-[38px] min-h-[38px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" title="Обране" aria-label="Перейти до обраного">
           <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
           <span id="fav-count" class="hidden absolute -top-1.5 -right-1.5 px-1.5 py-0.5 bg-rose-600 text-white rounded-full text-[10px] font-extrabold shadow">0</span>
         </a>
-        <button type="button" class="theme-toggle-btn p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Перемкнути тему">
+        <button type="button" class="theme-toggle-btn min-w-[38px] min-h-[38px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Перемкнути світлу або темну тему" aria-pressed="false">
           <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-sun hidden text-amber-400"></i>
           <i data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5 theme-icon-moon text-indigo-600"></i>
         </button>
-        <button type="button" id="mobile-menu-btn" class="md:hidden p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Відкрити меню">
-          <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <button type="button" id="mobile-menu-btn" class="lg:hidden min-w-[38px] min-h-[38px] sm:min-w-[44px] sm:min-h-[44px] flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Відкрити меню навігації" aria-expanded="false" aria-controls="mobile-menu-drawer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Мобільне меню -->
-  <div id="mobile-menu-drawer" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col justify-end">
+  <div id="mobile-menu-drawer" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col justify-end">
     <div class="bg-white dark:bg-slate-900 rounded-t-3xl p-6 space-y-4 max-h-[85vh] overflow-y-auto border-t border-slate-200 dark:border-slate-800">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-        <span class="font-extrabold text-base text-slate-900 dark:text-white">Сторінки сервісу</span>
-        <button type="button" id="mobile-menu-close" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Закрити меню">
+        <span id="mobile-menu-title" class="font-extrabold text-base text-slate-900 dark:text-white">Сторінки сервісу</span>
+        <button type="button" id="mobile-menu-close" class="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 rounded-xl" aria-label="Закрити меню">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div class="flex flex-col space-y-2 text-base font-semibold">
         <a href="index.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
-          <i data-lucide="home" class="w-5 h-5 text-indigo-600"></i> Головна сторінка
+          <i data-lucide="home" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i> Головна сторінка
         </a>
         <a href="catalog.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
-          <i data-lucide="grid" class="w-5 h-5 text-indigo-600"></i> Каталог ШІ (24+ інструментів)
+          <i data-lucide="grid" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i> Каталог ШІ (24+ інструменти)
         </a>
         <a href="compare.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
-          <i data-lucide="scale" class="w-5 h-5 text-indigo-600"></i> Порівняння сервісів
+          <i data-lucide="scale" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i> Порівняння сервісів
         </a>
         <a href="favorites.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
-          <i data-lucide="heart" class="w-5 h-5 text-rose-500"></i> Моя майстерня / Обране
+          <i data-lucide="heart" class="w-5 h-5 text-rose-600 dark:text-rose-400"></i> Моя майстерня / Обране
         </a>
         <a href="suggest.html" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
-          <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-600"></i> Додати новий ШІ
+          <i data-lucide="plus-circle" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i> Додати новий ШІ
         </a>
-        <a href="about.html" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-bold flex items-center gap-3">
+        <a href="about.html" class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 font-bold flex items-center gap-3">
           <i data-lucide="info" class="w-5 h-5"></i> Про платформу
         </a>
       </div>
@@ -139,161 +135,306 @@
   <!-- ОСНОВНИЙ ВМІСТ -->
   <main class="flex-grow py-8 sm:py-12 relative z-10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-      
-      <!-- Хлібні крихти -->
-      <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400" aria-label="Хлібні крихти">
+
+      <nav class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-400" aria-label="Хлібні крихти">
         <a href="index.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center gap-1">
           <i data-lucide="home" class="w-3.5 h-3.5"></i> Головна
         </a>
-        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-        <span class="text-indigo-600 dark:text-indigo-400 font-bold">Про платформу та методологію</span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400" aria-hidden="true"></i>
+        <span class="text-indigo-700 dark:text-indigo-400 font-bold">Про платформу та методологію</span>
       </nav>
 
       <!-- Головна картка платформи -->
-      <div class="clay-card rounded-3xl p-8 bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-950 text-white relative overflow-hidden shadow-2xl">
+      <section class="clay-card rounded-3xl p-8 bg-gradient-to-br from-indigo-900 via-slate-900 to-purple-950 text-white relative overflow-hidden shadow-2xl">
         <div class="relative z-10 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold text-indigo-300">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold text-indigo-200">
             <i data-lucide="compass" class="w-4 h-4"></i>
-            <span>Незалежна платформа аналітики нейромереж 2026</span>
+            <span>НУ «Львівська політехніка» • Кафедра САПР • 2026</span>
           </div>
 
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
             ШІ-Майстерня: Інтерактивний каталог та навігатор генеративного штучного інтелекту
           </h1>
 
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
-            Сучасний відкритий вебсервіс для розробників, дизайнерів, дослідників та авторів контенту. Ми допомагаємо обрати оптимальний інструмент під конкретне завдання з урахуванням вартості, безкоштовного тарифу, реальних можливостей та перевірених готових промптів.
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
+            Вебпродукт, створений у межах підсумкової самостійної роботи (Варіант 2) із дисципліни «Технології веб-розробки та дизайну». Платформа об’єднує семантичний HTML5, Tailwind CSS, модульний Vanilla JS із асинхронним Fetch API (<code class="font-mono text-indigo-200">data/tools.json</code>), клієнтську валідацію RegEx, доступність WCAG 2.2 AA та автоматизацію CI/CD.
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/15 text-xs">
             <div>
-              <span class="text-slate-400 block mb-1">База знань:</span>
-              <strong class="text-white text-sm">24+ перевірені нейромережі</strong>
+              <span class="text-slate-300 block mb-1">Асинхронна база:</span>
+              <strong class="text-white text-sm">24 сервіси у data/tools.json</strong>
             </div>
             <div>
-              <span class="text-slate-400 block mb-1">Безпека даних:</span>
-              <strong class="text-white text-sm">100% Local-first конфіденційність</strong>
+              <span class="text-slate-300 block mb-1">Безпека даних:</span>
+              <strong class="text-white text-sm">XSS-захист + Local-first сховище</strong>
             </div>
             <div>
-              <span class="text-slate-400 block mb-1">Архітектура:</span>
-              <strong class="text-white text-sm">HTML5 / Tailwind CSS / Vanilla JS</strong>
+              <span class="text-slate-300 block mb-1">Архітектура:</span>
+              <strong class="text-white text-sm">6 сторінок • Tailwind • Vanilla ES6+</strong>
             </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- МАТРИЦЯ ПОКРИТТЯ ЛАБОРАТОРНИХ РОБІТ (ЛР №1–12) -->
+      <section class="clay-card rounded-3xl p-6 sm:p-8 space-y-4" aria-labelledby="lab-matrix-heading">
+        <div>
+          <h2 id="lab-matrix-heading" class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            Матриця покриття компетентностей курсу (ЛР №1–12)
+          </h2>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+            Як вимоги кожної лабораторної роботи інтегровано в архітектуру вебпродукту «ШІ-Майстерня».
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs min-w-[600px]">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                <th class="py-3 px-3">ЛР</th>
+                <th class="py-3 px-3">Тема за методичкою</th>
+                <th class="py-3 px-3">Реалізація у проєкті</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+              <tr><td class="py-2.5 px-3 font-bold">№1</td><td class="py-2.5 px-3">Промпт-інжиніринг та User Stories</td><td class="py-2.5 px-3">Офіційний Промпт-паспорт, готові україномовні промпти для 24 сервісів</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№2</td><td class="py-2.5 px-3">Google Workflow, контент та SEO</td><td class="py-2.5 px-3">Оптимізовані Title (&le;60), Description (&le;160), OpenGraph, canonical, sitemap.xml</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№3</td><td class="py-2.5 px-3">ШІ UI-активи та векторна графіка</td><td class="py-2.5 px-3">ШІ-ілюстрація Hero (WebP), OG-банер, власний векторний логотип <code class="font-mono">logo.svg</code>, SVG-бейджі</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№4</td><td class="py-2.5 px-3">UX/UI прототип, токени, WCAG</td><td class="py-2.5 px-3">CSS-змінні, Claymorphism/Glassmorphism, стани Hover/Focus/Error/Success, контраст &ge;4.5:1</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№5</td><td class="py-2.5 px-3">Семантична верстка HTML5</td><td class="py-2.5 px-3">Теги header/nav/main/section/article/fieldset/footer, валідна ієрархія h1–h3</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№6</td><td class="py-2.5 px-3">Tailwind CSS та Mobile-First</td><td class="py-2.5 px-3">Повна адаптивність 320px–1440px, 0px горизонтального скролу, темна/світла тема</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№7</td><td class="py-2.5 px-3">Лендинг, ітераційний промптинг, Embeds</td><td class="py-2.5 px-3">2-колонковий Hero, адаптивні iframe відео-огляду та інтерактивної карти</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№8</td><td class="py-2.5 px-3">Git, GitHub, деплой</td><td class="py-2.5 px-3">Conventional Commits, README.md, готовність до Vercel та GitHub Pages</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№9</td><td class="py-2.5 px-3">Форми та RegEx-валідація</td><td class="py-2.5 px-3">Форма додавання ШІ + форма зворотного зв’язку (Email, +380XXXXXXXXX, згода, модалка)</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№10</td><td class="py-2.5 px-3">JS-бібліотеки через CDN</td><td class="py-2.5 px-3">Swiper.js v11, Typed.js, Lucide Icons, QRCode.js із defer-завантаженням</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№11</td><td class="py-2.5 px-3">Віджети та Edge Cases</td><td class="py-2.5 px-3">4-кроковий Майстер підбору, 4D-фільтрація, захисний код, XSS-екранування</td></tr>
+              <tr><td class="py-2.5 px-3 font-bold">№12</td><td class="py-2.5 px-3">Аудит, QR-тестування, CI/CD</td><td class="py-2.5 px-3">GitHub Actions (<code class="font-mono">deploy.yml</code>), локальний QR-генератор, веб-аналітика, Lighthouse</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <!-- ПРОМПТ-ПАСПОРТ ПРОЄКТУ -->
-      <section class="clay-card rounded-3xl p-8 space-y-6">
+      <section class="clay-card rounded-3xl p-6 sm:p-8 space-y-6" aria-labelledby="prompt-passport-heading">
         <div class="flex items-center justify-between gap-4 flex-wrap border-b border-slate-200 dark:border-slate-800 pb-4">
           <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 rounded-full text-xs font-bold mb-1">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 rounded-full text-xs font-bold mb-1">
               <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
               <span>Інженерна специфікація розробки</span>
             </div>
-            <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+            <h2 id="prompt-passport-heading" class="text-2xl font-bold text-slate-900 dark:text-white">
               Офіційний Промпт-паспорт платформи
             </h2>
           </div>
-          <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-            Chain-of-Thought & Multi-Agent Architecture
+          <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            Chain-of-Thought &amp; Multi-Agent Architecture
           </span>
         </div>
 
-        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Структурований опис ключових системних промптів та алгоритмів, використаних під час проектування архітектури, розробки логіки фільтрації та побудови вебдодатку:
-        </p>
-
         <div class="space-y-4 text-xs font-mono">
-          <!-- Промпт 1 -->
           <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
-            <div class="flex items-center justify-between text-indigo-400 font-bold uppercase tracking-wider text-[11px]">
+            <div class="flex items-center justify-between text-indigo-300 font-bold uppercase tracking-wider text-[11px] flex-wrap gap-2">
               <span>#01 • Системний промпт архітектора (Architect System Prompt)</span>
-              <span class="text-slate-500 font-normal">Етап: Схема даних</span>
+              <span class="text-slate-400 font-normal">Етап: Схема JSON-даних</span>
             </div>
-            <p class="text-slate-300">
-              "Ти — Senior Full-Stack Architect. Спроектуй базу даних для платформи 'ШІ-майстерня' на 24 реальні актуальні сервіси, що рівномірно покривають 5 типів результату (текст, зображення, відео, презентація, код) та 7 сфер завдань. Забезпеч структури для рейтингу, безкоштовного тарифу, ліцензійних цін та робочих україномовних промптів."
+            <p class="text-slate-200 leading-relaxed">
+              "Ти — Senior Full-Stack Architect. Спроєктуй базу даних data/tools.json для платформи 'ШІ-майстерня' на 24 реальні сервіси, що покривають 5 типів результату (текст, зображення, відео, презентація, код) та 7 сфер завдань, з асинхронним завантаженням через fetch() та готовими україномовними промптами."
             </p>
           </div>
 
-          <!-- Промпт 2 -->
           <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
-            <div class="flex items-center justify-between text-indigo-400 font-bold uppercase tracking-wider text-[11px]">
-              <span>#02 • Алгоритм розрахунку сумісності (Matching & Scoring Algorithm)</span>
-              <span class="text-slate-500 font-normal">Етап: Майстер підбору</span>
+            <div class="flex items-center justify-between text-indigo-300 font-bold uppercase tracking-wider text-[11px] flex-wrap gap-2">
+              <span>#02 • Алгоритм розрахунку сумісності (Scoring Algorithm)</span>
+              <span class="text-slate-400 font-normal">Етап: Майстер підбору</span>
             </div>
-            <p class="text-slate-300">
-              "Створи чистою мовою Vanilla JS інтерактивний віджет квіза на 4 кроки з розрахунком сумісності. Вага параметрів: тип результату (+30), збіг завдання (+25), цінові очікування (+20), наявність Free Tier (+15), нормалізація оцінки від 60% до 99%."
+            <p class="text-slate-200 leading-relaxed">
+              "Створи доступний 4-кроковий квіз на Vanilla JS із клавіатурною навігацією та диференційованим розрахунком сумісності (60%–99%): тип результату (+30), завдання (+22), бюджет і Free Tier (+20), рейтинг і популярність для усунення нічиїх у ТОП-3."
             </p>
           </div>
 
-          <!-- Промпт 3 -->
           <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
-            <div class="flex items-center justify-between text-indigo-400 font-bold uppercase tracking-wider text-[11px]">
-              <span>#03 • Клієнтська валідація регулярними виразами (Client-Side RegExp Validation)</span>
-              <span class="text-slate-500 font-normal">Етап: Форма додавання</span>
+            <div class="flex items-center justify-between text-indigo-300 font-bold uppercase tracking-wider text-[11px] flex-wrap gap-2">
+              <span>#03 • Валідація RegEx та Edge Cases (Client-Side Validation)</span>
+              <span class="text-slate-400 font-normal">Етап: Форми ЛР №9/11</span>
             </div>
-            <p class="text-slate-300">
-              "Реалізуй надійну валідацію форми додавання сервісу: URL за регулярним виразом ^https?:\/\/.+, перевірка довжини опису (min 20), числовий діапазон ціни (>=0) та обов'язковий вибір хоча б одного чекбоксу типу результату."
+            <p class="text-slate-200 leading-relaxed">
+              "Реалізуй форму зворотного зв’язку (Ім’я &ge;2, Email RegEx, український телефон /^\+380\d{9}$/ з дружньою нормалізацією 0XXXXXXXXX, Повідомлення &ge;10, чекбокс згоди) та форму додавання ШІ з повним XSS-екрануванням і станами aria-invalid."
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 space-y-2 border border-slate-800">
+            <div class="flex items-center justify-between text-indigo-300 font-bold uppercase tracking-wider text-[11px] flex-wrap gap-2">
+              <span>#04 • Генерація графічних активів (AI Visual Assets, ЛР №3)</span>
+              <span class="text-slate-400 font-normal">Етап: Hero &amp; OpenGraph</span>
+            </div>
+            <p class="text-slate-200 leading-relaxed">
+              "Create a clean 16:9 3D tech illustration for an AI toolkit hub (floating translucent glass cards, neural mesh, code brackets, video prism) in Deep Indigo #4F46E5 and Cyan #06B6D4 with negative space on the left, no text, no watermarks. Optimize to WebP for LCP."
             </p>
           </div>
         </div>
       </section>
 
-      <!-- ТЕХНОЛОГІЧНИЙ СТЕК ТА АУДИТ ЯКОСТІ -->
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- МУЛЬТИМЕДІА ТА ЛОКАЦІЯ КАФЕДРИ (ЕМБЕДДИНГ ЛР №7) -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6" aria-labelledby="multimedia-heading">
         <div class="clay-card rounded-3xl p-6 space-y-4">
-          <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="cpu" class="w-5 h-5 text-indigo-600"></i>
-            Технологічний стек
+          <h2 id="multimedia-heading" class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="play-circle" class="w-5 h-5 text-rose-600 dark:text-rose-400"></i>
+            Відеогід: ШІ-інструменти у веброзробці
           </h2>
-          <ul class="text-xs space-y-2.5 text-slate-600 dark:text-slate-300">
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-500 font-bold">✓</span>
-              <span><strong>HTML5 Semantic:</strong> теги header, nav, main, section, article, footer, details.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-500 font-bold">✓</span>
-              <span><strong>Tailwind CSS & CSS3:</strong> утилітарні класи, Claymorphism, адаптивність, темна/світла теми.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-500 font-bold">✓</span>
-              <span><strong>Vanilla JavaScript:</strong> чистий модульний код ES6+, події, розрахунки, Clipboard API.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-500 font-bold">✓</span>
-              <span><strong>Web Storage API:</strong> синхронізація обраного, порівняння та нотаток через localStorage.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-500 font-bold">✓</span>
-              <span><strong>Векторна графіка:</strong> автентичні векторні SVG-логотипи брендів та Lucide Icons CDN.</span>
-            </li>
-          </ul>
+          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900">
+            <iframe
+              src="https://www.youtube.com/embed/dxsC7Kndta4"
+              title="Навчальний відеоматеріал кафедри САПР з веброзробки"
+              class="w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"></iframe>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Адаптивний контейнер <code class="font-mono">aspect-video</code> із <code class="font-mono">loading="lazy"</code> та атрибутом доступності <code class="font-mono">title</code> (вимога ЛР №7).
+          </p>
         </div>
 
         <div class="clay-card rounded-3xl p-6 space-y-4">
           <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="gauge" class="w-5 h-5 text-emerald-500"></i>
-            Аудит якості (Lighthouse Standard)
+            <i data-lucide="map-pin" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            Кафедра САПР, НУ «Львівська політехніка»
           </h2>
-          <div class="grid grid-cols-2 gap-3 text-center">
-            <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-              <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">98</div>
-              <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Performance</div>
+          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2573.329917567392!2d24.008481515709175!3d49.83625817939535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add79af0e4d9d%3A0xa95470e031eb25c0!2z0JrQsNGE0LXQtNGA0LAg0KHQkNCf0KA!5e0!3m2!1suk!2sua!4v1641753753230!5m2!1suk!2sua"
+              title="Інтерактивна карта розташування кафедри САПР Національного університету Львівська політехніка"
+              class="w-full h-full border-0"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            м. Львів, вул. Митрополита Андрея, 5 (IV навчальний корпус НУ «Львівська політехніка»).
+          </p>
+        </div>
+      </section>
+
+      <!-- ГЕНЕРАТОР QR-КОДУ (ЛР №12) ТА ЖИВА СТАТИСТИКА -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6" aria-labelledby="qr-heading">
+        <div class="lg:col-span-7 clay-card rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h2 id="qr-heading" class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="qr-code" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+              QR-код для мобільного тестування (ЛР №12)
+            </h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+              Error Correction: H
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-400">
+            Відскануйте QR-код камерою смартфона або скористайтеся текстовим посиланням нижче для перевірки адаптивності на iOS/Android.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <label for="qr-url-input" class="sr-only">Адреса сторінки для генерації QR-коду</label>
+            <input type="url" id="qr-url-input" value="https://nazarbuliga.github.io/ai-workshop-selfwork/" class="flex-grow px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <button type="button" id="qr-generate-btn" class="px-5 py-2.5 min-h-[44px] bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition shrink-0">
+              Оновити QR
+            </button>
+          </div>
+          <div class="text-xs text-slate-600 dark:text-slate-300">
+            Доступне текстове посилання: <a id="qr-text-link" href="https://nazarbuliga.github.io/ai-workshop-selfwork/" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-indigo-700 dark:text-indigo-400 underline break-all">https://nazarbuliga.github.io/ai-workshop-selfwork/</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 clay-card rounded-3xl p-6 flex flex-col items-center justify-center gap-3">
+          <div id="qrcode-box" class="p-3 bg-white rounded-2xl border border-slate-200 shadow-sm min-w-[172px] min-h-[172px] flex items-center justify-center" aria-label="Згенерований QR-код"></div>
+          <button type="button" id="qr-download-btn" class="px-4 py-2 min-h-[40px] rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Завантажити PNG
+          </button>
+        </div>
+      </section>
+
+      <!-- ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ (ВИМОГА ЛР №9 ТА SELFWORK) -->
+      <section id="feedback" class="clay-card rounded-3xl p-6 sm:p-8 space-y-6" aria-labelledby="feedback-heading">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-bold mb-2">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+            <span>Зворотний зв’язок (RegEx-валідація ЛР №9)</span>
+          </div>
+          <h2 id="feedback-heading" class="text-2xl font-bold text-slate-900 dark:text-white">
+            Напишіть команді «ШІ-майстерня»
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Повідомте про неточність у тарифах ШІ або запропонуйте партнерство. Форма перевіряє всі поля на стороні клієнта з обробкою Edge Cases.
+          </p>
+        </div>
+
+        <form id="feedbackForm" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="fb-name" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                Ваше ім’я <span class="text-rose-600">*</span>
+              </label>
+              <input type="text" id="fb-name" name="name" required autocomplete="name" aria-describedby="fb-name-error" placeholder="Наприклад: Назарій" class="w-full px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <p id="fb-name-error" class="hidden text-xs text-rose-600 dark:text-rose-400 mt-1 font-medium" role="alert"></p>
             </div>
-            <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-              <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">100</div>
-              <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Accessibility</div>
+
+            <div>
+              <label for="fb-email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                Електронна пошта <span class="text-rose-600">*</span>
+              </label>
+              <input type="email" id="fb-email" name="email" required autocomplete="email" aria-describedby="fb-email-error" placeholder="student@lpnu.ua" class="w-full px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <p id="fb-email-error" class="hidden text-xs text-rose-600 dark:text-rose-400 mt-1 font-medium" role="alert"></p>
             </div>
-            <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-              <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">100</div>
-              <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Best Practices</div>
-            </div>
-            <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-              <div class="text-2xl font-black text-emerald-600 dark:text-emerald-400">100</div>
-              <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">SEO</div>
+
+            <div>
+              <label for="fb-phone" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+                Телефон (+380XXXXXXXXX) <span class="text-rose-600">*</span>
+              </label>
+              <input type="tel" id="fb-phone" name="phone" required autocomplete="tel" aria-describedby="fb-phone-error" placeholder="+380671234567" class="w-full px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <p id="fb-phone-error" class="hidden text-xs text-rose-600 dark:text-rose-400 mt-1 font-medium" role="alert"></p>
             </div>
           </div>
-          <p class="text-xs text-slate-500 text-center">0 помилок у консолі DevTools, оптимізовані активи та повна доступність ARIA.</p>
+
+          <div>
+            <label for="fb-message" class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+              Повідомлення (від 10 символів) <span class="text-rose-600">*</span>
+            </label>
+            <textarea id="fb-message" name="message" rows="3" required aria-describedby="fb-message-error" placeholder="Опишіть ваш відгук, запитання або пропозицію..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <p id="fb-message-error" class="hidden text-xs text-rose-600 dark:text-rose-400 mt-1 font-medium" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="fb-agreement" class="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+              <input type="checkbox" id="fb-agreement" name="agreement" required aria-describedby="fb-agreement-error" class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 shrink-0">
+              <span>Погоджуюся на клієнтську перевірку та демонстраційне опрацювання введених даних відповідно до навчальної політики конфіденційності.</span>
+            </label>
+            <p id="fb-agreement-error" class="hidden text-xs text-rose-600 dark:text-rose-400 mt-1 font-medium" role="alert"></p>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span class="text-xs text-slate-600 dark:text-slate-400">
+              Підказка: введений номер формату <code class="font-mono">0671234567</code> автоматично нормалізується у <code class="font-mono">+380671234567</code>.
+            </span>
+            <button type="submit" class="px-8 py-3.5 min-h-[48px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 shrink-0">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Надіслати повідомлення</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ЛОКАЛЬНА АНАЛІТИКА СЕСІЇ -->
+      <section class="clay-card rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" aria-labelledby="telemetry-heading">
+        <div>
+          <h2 id="telemetry-heading" class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+            Жива клієнтська телеметрія (Vercel Analytics + Local Telemetry)
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-0.5">Статистика взаємодій у поточному браузері без сторонніх cookie.</p>
+        </div>
+        <div class="flex items-center gap-4 flex-wrap font-bold">
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">Переглядів сторінок: <span id="stat-views" class="text-indigo-700 dark:text-indigo-400">1</span></span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">Підборів у квізі: <span id="stat-wizard" class="text-purple-700 dark:text-purple-400">0</span></span>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800">Переглядів карток: <span id="stat-opens" class="text-emerald-700 dark:text-emerald-400">0</span></span>
         </div>
       </section>
 
@@ -301,42 +442,139 @@
   </main>
 
   <!-- ПІДВАЛ -->
-  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm mt-auto relative z-10">
+  <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800 text-sm mt-auto relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-800">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
-            <i data-lucide="sparkles" class="w-5 h-5"></i>
-          </div>
+          <img src="assets/logo.svg" alt="Логотип ШІ-Майстерня" width="36" height="36" class="w-9 h-9 rounded-xl shrink-0">
           <div>
             <span class="font-extrabold text-white text-base block">ШІ-Майстерня</span>
-            <span class="text-xs text-slate-500">Платформа пошуку та порівняння нейромереж 2026</span>
+            <span class="text-xs text-slate-400">Варіант 2: Каталог інструментів штучного інтелекту</span>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-400">
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-slate-300">
           <a href="index.html" class="hover:text-white transition">Головна</a>
           <a href="catalog.html" class="hover:text-white transition">Каталог</a>
           <a href="compare.html" class="hover:text-white transition">Порівняння</a>
           <a href="favorites.html" class="hover:text-white transition">Обране</a>
           <a href="suggest.html" class="hover:text-white transition">Додати ШІ</a>
-          <a href="about.html" class="hover:text-white text-indigo-400 transition">Про платформу</a>
+          <a href="about.html" class="hover:text-white text-indigo-300 transition">Про платформу</a>
+          <a href="about.html#feedback" class="hover:text-white transition">Зворотний зв’язок</a>
         </div>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
-        <p>© 2026 ШІ-Майстерня. Варіант 2: Каталог інструментів штучного інтелекту.</p>
-        <p>Платформа створена з використанням сучасних вебстандартів HTML5/ES6+.</p>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center sm:text-left">
+        <p>© 2026 ШІ-Майстерня. НУ «Львівська політехніка», кафедра САПР.</p>
+        <p>HTML5 • Tailwind CSS • Vanilla ES6+ • JSON Fetch API • WCAG 2.2 AA.</p>
       </div>
     </div>
   </footer>
 
-  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Модальне вікно успішного надсилання форми зворотного зв'язку -->
+  <div id="feedbackSuccessModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl modal-animate text-center space-y-4">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mx-auto">
+        <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+      </div>
+      <h3 id="feedbackModalTitle" class="text-xl font-extrabold text-slate-900 dark:text-white">Валідацію успішно пройдено!</h3>
+      <p id="feedbackSuccessSummary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання (серверна частина не підключена).
+      </p>
+      <button type="button" id="closeFeedbackModalBtn" class="w-full py-3 min-h-[44px] bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition">
+        Закрити
+      </button>
+    </div>
+  </div>
 
-  <!-- СКРИПТИ -->
-  <script src="js/data.js"></script>
-  <script src="js/favorites.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/app.js"></script>
+  <div id="toast-container" class="fixed top-24 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <button type="button" id="scroll-to-top" class="fixed bottom-6 right-5 z-40 min-w-[44px] min-h-[44px] p-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl shadow-xl shadow-indigo-600/30 transition transform flex items-center justify-center" aria-label="Повернутися на початок сторінки">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/feedback.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/app.js" defer></script>
+
+  <script>
+    document.addEventListener('aiworkshop:ready', () => {
+      // Статистика телеметрії
+      if (window.AIWorkshopAnalytics) {
+        const stats = window.AIWorkshopAnalytics.getStats();
+        const vEl = document.getElementById('stat-views');
+        const wEl = document.getElementById('stat-wizard');
+        const oEl = document.getElementById('stat-opens');
+        if (vEl) vEl.textContent = stats.pageViews;
+        if (wEl) wEl.textContent = stats.wizardRuns;
+        if (oEl) oEl.textContent = stats.toolOpens;
+      }
+
+      // Генератор QR-коду (ЛР №12)
+      const qrInput = document.getElementById('qr-url-input');
+      const qrBtn = document.getElementById('qr-generate-btn');
+      const qrBox = document.getElementById('qrcode-box');
+      const qrLink = document.getElementById('qr-text-link');
+      const qrDownloadBtn = document.getElementById('qr-download-btn');
+      let qrInstance = null;
+
+      function renderQr(urlText) {
+        if (!qrBox || typeof window.QRCode !== 'function') return;
+        const cleanUrl = (urlText || '').trim() || 'https://nazarbuliga.github.io/ai-workshop-selfwork/';
+        if (qrLink) {
+          qrLink.textContent = cleanUrl;
+          qrLink.href = /^https?:\/\//i.test(cleanUrl) ? cleanUrl : '#';
+        }
+        qrBox.innerHTML = '';
+        qrInstance = new window.QRCode(qrBox, {
+          text: cleanUrl,
+          width: 156,
+          height: 156,
+          colorDark: '#0F172A',
+          colorLight: '#FFFFFF',
+          correctLevel: window.QRCode.CorrectLevel.H
+        });
+      }
+
+      if (qrInput) {
+        if (window.location.protocol.startsWith('http')) {
+          qrInput.value = window.location.origin + '/';
+        }
+        renderQr(qrInput.value);
+      }
+
+      qrBtn?.addEventListener('click', () => {
+        const val = qrInput.value.trim();
+        if (!/^https?:\/\/.+/.test(val)) {
+          window.showToast('Введіть коректне посилання з http:// або https://', 'warning');
+          return;
+        }
+        renderQr(val);
+        window.showToast('QR-код оновлено!', 'success');
+      });
+
+      qrDownloadBtn?.addEventListener('click', () => {
+        const canvas = qrBox?.querySelector('canvas');
+        const img = qrBox?.querySelector('img');
+        const src = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+        if (!src) {
+          window.showToast('QR-код ще не сформовано', 'warning');
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = src;
+        a.download = 'ai-workshop-qr.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.showToast('QR-код збережено у PNG!', 'success');
+      });
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nazarbuliga.github.io/ai-workshop-selfwork/sitemap.xml

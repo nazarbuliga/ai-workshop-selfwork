@@ -3,7 +3,7 @@
  * ШІ-МАЙСТЕРНЯ (AI WORKSHOP) — ТЕМА, НАВІГАЦІЯ ТА КНОПКА «ВГОРУ»
  * ===================================================================
  * Керує перемиканням світлої/темної теми з localStorage,
- * мобільним бургер-меню та плавною прокруткою сторінки.
+ * доступним мобільним меню (bottom-sheet) та плавною прокруткою.
  */
 
 window.AIWorkshopTheme = (function() {
@@ -28,18 +28,20 @@ window.AIWorkshopTheme = (function() {
 
     updateThemeIcons();
 
-    // Слухач перемикача
-    const toggleBtns = document.querySelectorAll('.theme-toggle-btn');
-    toggleBtns.forEach(btn => {
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
       btn.addEventListener('click', toggleTheme);
     });
   }
 
   function toggleTheme() {
     const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    try {
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    } catch (e) {}
     updateThemeIcons();
-    window.showToast(`Увімкнено ${isDark ? 'темну' : 'світлу'} тему`, 'info');
+    if (window.showToast) {
+      window.showToast(`Увімкнено ${isDark ? 'темну' : 'світлу'} тему`, 'info');
+    }
   }
 
   function updateThemeIcons() {
@@ -49,6 +51,9 @@ window.AIWorkshopTheme = (function() {
     });
     document.querySelectorAll('.theme-icon-moon').forEach(el => {
       el.classList.toggle('hidden', isDark);
+    });
+    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
     });
   }
 
@@ -61,18 +66,33 @@ window.AIWorkshopTheme = (function() {
 
     function openMenu() {
       menuEl.classList.remove('hidden');
+      menuEl.classList.add('flex');
       document.body.classList.add('overflow-hidden');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      if (closeBtn) closeBtn.focus();
     }
 
     function closeMenu() {
       menuEl.classList.add('hidden');
+      menuEl.classList.remove('flex');
       document.body.classList.remove('overflow-hidden');
+      toggleBtn.setAttribute('aria-expanded', 'false');
     }
 
     toggleBtn.addEventListener('click', openMenu);
     if (closeBtn) closeBtn.addEventListener('click', closeMenu);
 
-    // Закриття при кліку по посиланню
+    menuEl.addEventListener('click', (e) => {
+      if (e.target === menuEl) closeMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menuEl.classList.contains('hidden')) {
+        closeMenu();
+        toggleBtn.focus();
+      }
+    });
+
     menuEl.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', closeMenu);
     });
@@ -82,13 +102,16 @@ window.AIWorkshopTheme = (function() {
     const btn = document.getElementById('scroll-to-top');
     if (!btn) return;
 
-    window.addEventListener('scroll', () => {
+    const updateVisibility = () => {
       if (window.scrollY > 400) {
         btn.classList.add('visible');
       } else {
         btn.classList.remove('visible');
       }
-    });
+    };
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    updateVisibility();
 
     btn.addEventListener('click', () => {
       window.scrollTo({
@@ -102,7 +125,7 @@ window.AIWorkshopTheme = (function() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const targetId = this.getAttribute('href');
-        if (targetId === '#' || targetId === '') return;
+        if (!targetId || targetId === '#') return;
 
         const targetEl = document.querySelector(targetId);
         if (targetEl) {

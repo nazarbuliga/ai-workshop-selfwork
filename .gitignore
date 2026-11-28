@@ -1,0 +1,23 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & temp artifacts
+node_modules/
+*.log
+.env
+.env.*
+
+# Temporary test scripts & screenshots
+debug_overflow.js
+run_full_ux_review.js
+take_more_screenshots.js
+test_browser_automated.js
+verify_final_qa.js
+full_review_results.json
+selfwork_page.html
+eval_screenshot_*.png
+screenshot_*.png
+extracted_assets/
