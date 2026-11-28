@@ -448,6 +448,27 @@ html.dark .swiper-pagination-bullet-active::after {
   background-color: #818cf8;
 }
 
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.hero-float-1 {
+  animation: heroFloat 4.5s ease-in-out infinite;
+}
+
+.hero-float-2 {
+  animation: heroFloat 5.2s ease-in-out 0.6s infinite;
+}
+
+.hero-float-3 {
+  animation: heroFloat 4.8s ease-in-out 1.2s infinite;
+}
+
 /* Повага до налаштування зменшення руху (prefers-reduced-motion) */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -455,6 +476,9 @@ html.dark .swiper-pagination-bullet-active::after {
   }
   .glow-blob,
   .live-pulse-dot::before,
+  .hero-float-1,
+  .hero-float-2,
+  .hero-float-3,
   .modal-animate,
   .toast-in,
   .toast-out {
