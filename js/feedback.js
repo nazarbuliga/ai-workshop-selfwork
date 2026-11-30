@@ -1,6 +1,6 @@
 /**
  * ===================================================================
- * ШІ-МАЙСТЕРНЯ (AI WORKSHOP) — ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ (ЛР №9)
+ * ШІ-МАЙСТЕРНЯ (AI WORKSHOP) — ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ
  * ===================================================================
  * Реалізує семантичну форму зворотного зв'язку з клієнтською валідацією
  * за допомогою регулярних виразів (RegExp), обробкою Edge Cases для
@@ -155,7 +155,7 @@ window.AIWorkshopFeedback = (function() {
     const error = document.getElementById('fb-email-error');
     const val = input ? input.value.trim() : '';
     if (!REGEX_EMAIL.test(val)) {
-      setErrorState(input, error, 'Введіть коректну електронну адресу (наприклад, student@lpnu.ua).');
+      setErrorState(input, error, 'Введіть коректну електронну адресу (наприклад, hello@aiworkshop.ua).');
       return false;
     }
     setSuccessState(input, error);
